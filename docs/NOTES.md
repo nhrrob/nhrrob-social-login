@@ -8,7 +8,8 @@ What was done and what is left open, one section per day, newest first.
 - Fixed on `wporg-prep`: the PRD no longer names competitors or the paid add-on, `CLAUDE.md` has the rule that the repo is public and business notes stay out, the notes are this one file (#30), the readme has a blank line after each section heading (#31) and the GitHub and Slack links at the top (#34), CI installs WP-CLI itself (#32), a Playground blueprint (#29).
 - The dark-theme rules on `html`, `body` and `#wpfooter` stay: they load only on Settings → Social Login (#33, decision row). The reviewer is told.
 - Checked with NHR Suite 0.1.0 on the dev site, in headless Chromium: with Suite's defaults the screen keeps its own look and its place under Settings; with the shared look, the single menu and a forced dark theme it moves under NHR Suite, takes the brand colour, goes dark with its toggle hidden and paints the page behind it. No console errors. Suite's settings were put back.
-- `/wp-review full`: no blocker. Findings are in the pull request.
+- `/wp-review full`: no blocker. Fixed in 0.3.2: sign-in links skipped two-factor, since a login through this plugin never runs `authenticate` (where NHR Secure asks for the code), so an inbox alone could log in an administrator. Users who can `manage_options` now get no link, and a link opened for one is refused (`MagicLink::may_use()`, checked again on use). The form's `source` is kept to `Login::SOURCES`. Checked on the dev site with mail switched off: an administrator's link is refused and none is sent, a subscriber's works, an unknown source is stored as `login`. The test user, the settings and the transients were removed afterwards.
+- Left as they are: Facebook's address is taken as verified when Graph returns one (Meta documents it as the primary address, to be confirmed); the verified mark loads each commenter's meta separately.
 
 ## 2026-11-25
 

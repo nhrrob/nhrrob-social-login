@@ -399,6 +399,7 @@ class Login {
 			'unverified'   => __( 'That account has no verified email address, so it cannot sign in here.', 'nhrrob-social-login' ),
 			'domain'       => __( 'Only email addresses from this site\'s allowed domains can sign in here.', 'nhrrob-social-login' ),
 			'link_used'    => __( 'That sign-in link has expired or was already used. Ask for a new one.', 'nhrrob-social-login' ),
+			'admin_link'   => __( 'Administrators cannot use sign-in links. Log in another way.', 'nhrrob-social-login' ),
 		];
 		$text  = isset( $texts[ $code ] ) ? $texts[ $code ] : __( 'Signing in did not work. Please try again.', 'nhrrob-social-login' );
 

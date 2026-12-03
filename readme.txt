@@ -4,7 +4,7 @@ Tags: social login, google login, login, comments, magic link
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Face
 
 ### Everything in it
 - **Seven providers**: Google, Microsoft (personal, work and school accounts), Apple, GitHub, Facebook, X and LinkedIn, each with its own on/off, credentials (best kept in `wp-config.php`) and redirect URI.
-- **Sign-in links by email**, for readers without an account anywhere: a link that works once, for 15 minutes, with limits per address and per IP address.
+- **Sign-in links by email**, for readers without an account anywhere: a link that works once, for 15 minutes, with limits per address and per IP address. Administrators never get one, so their inbox alone is not a way past two-factor.
 - **Google One Tap**, on posts or on every page.
 - **Profile screen**: see, link and unlink sign-in accounts, as long as another way in is left.
 - **Role of new accounts**: Subscriber by default; roles that can write posts only after a warning, and never a role that manages the site or its users.
@@ -95,6 +95,9 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 6. "Sign-in accounts" on the profile screen: link and unlink.
 
 == Changelog ==
+
+= 0.3.2 =
+* Sign-in links by email are no longer sent to users who can manage the site, and are refused if one is opened, so an inbox alone cannot log in an administrator past two-factor.
 
 = 0.3.1 =
 * The settings screen can take a shared look (colours, corners, font) and a fixed light or dark theme from another NHR plugin, and keeps its own look when none is set. Developers: the `nhr_admin_parent_menu` filter moves the screen under another menu.

@@ -116,7 +116,7 @@ export default function Extras( { data, setData } ) {
 							'nhrrob-social-login'
 						) }
 						text={ __(
-							'"Email me a sign-in link" next to the buttons, for readers without an account at any provider. A link works once, for 15 minutes; requests are limited per address and per IP address.',
+							'"Email me a sign-in link" next to the buttons, for readers without an account at any provider. A link works once, for 15 minutes; requests are limited per address and per IP address. Administrators never get one.',
 							'nhrrob-social-login'
 						) }
 					/>
