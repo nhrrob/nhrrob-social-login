@@ -27,7 +27,7 @@ Site owners who want visitors to log in, and above all to comment, without a pas
 
 ## What 0.3.0 adds
 
-The roadmap that the market check put in the free plugin (every item is free in Nextend, miniOrange or rtCamp's plugin), issues #11 to #22:
+The roadmap for 0.3.0, issues #11 to #22:
 
 1. Microsoft, Apple, GitHub, Facebook, X and LinkedIn next to Google. A provider is a class in `includes/Providers/`; `Login` stays the flow.
 2. Link and unlink sign-in accounts on the profile screen, while another way in is left.
@@ -49,4 +49,3 @@ Settings → Social Login has three screens: Providers, Accounts, Extras.
 - Providers beyond these seven (Discord, Twitch, Yahoo, a code by phone). Another provider is one more class.
 - Passkeys: NHR Secure's field.
 - Asking for an email address or username when a provider gives none: such sign-ins are refused.
-- The paid add-on's features (see its own repo).

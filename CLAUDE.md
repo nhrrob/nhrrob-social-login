@@ -2,11 +2,11 @@
 
 Slug `nhrrob-social-login` · display name "NHR Social Login" · settings under **Settings → Social Login**.
 
-Status: 0.3.0 (seven providers, sign-in links by email, One Tap and the rest of the first roadmap), public repo since 2026-11-24, not yet submitted to WordPress.org: the account may have one plugin awaiting review, and NHR Post Insights is (since 2026-11-23). Submit the `wp dist-archive` zip once Post Insights is approved (#10). `.ai/PRD.md` holds the scope and what was left out on purpose, `docs/DECISIONS.md` why things are the way they are: read both before proposing a feature.
+Status: 0.3.2 (seven providers, sign-in links by email, One Tap and the rest of the first roadmap), public repo since 2026-11-24, ready for WordPress.org since 2026-12-04 (`/wporg-ready` and a full review), to be submitted by Robin now that NHR Post Insights is approved (#10). `.ai/PRD.md` holds the scope and what was left out on purpose, `docs/DECISIONS.md` why things are the way they are: read both before proposing a feature.
 
 **Open work is in GitHub issues**, one per feature: `agent-ready` can be built alone, `robin` waits on Robin. When asked to continue, list the open issues, check the state (`gh`, `git`), and work from #10 (the WordPress.org submission, Robin's) and #11 onwards. Close an issue in the pull request that does it.
 
-**Business documents stay out of this repo.** Prices, competitors, positioning and Pro plans live only in the private repo `nhrrob/nhrrob-social-login-pro`, in its `docs/`. This repo, its issues and its pull requests are public: at most they say that a paid add-on exists.
+**This repository is public.** Pricing, competitor research, positioning and plans for paid features stay out of it: its code, docs, issues and pull requests. They are kept privately, never here.
 
 ## Rules that are specific to this plugin
 
@@ -47,7 +47,7 @@ assets/login.js   moves the buttons to the top of the login form
 assets/onetap.js  One Tap's prompt and the post back
 admin/src/        the settings app (React, @wordpress/scripts): app.js, screens/ (Providers, Accounts, Extras), components/ (shell from Issue Reporter), block/ (the block's editor script)
 admin/build/      compiled, committed: index.* (the app), block.* (the block)
-docs/             DECISIONS.md (one row per decision), notes/YYYY-MM-DD.md (one per working session)
+docs/             DECISIONS.md (one row per decision), NOTES.md (one section per day, newest first)
 tests/            PHPUnit + WP_Mock
 .github/workflows/php.yml   PHPCS, then per PHP version: syntax, unit tests, smoke test
 .github/workflows/plugin-check.yml  Plugin Check on the files the zip holds
@@ -62,6 +62,7 @@ tests/            PHPUnit + WP_Mock
 - `apply_filters( 'nhrrob_social_login_button_extra', '', $redirect_to )`: markup printed after the buttons, inside their block, through `wp_kses()` with `Buttons::EXTRA_HTML` (labels, checkboxes, spans).
 - `apply_filters( 'nhrrob_social_login_start_data', [], $redirect_to )` when a sign-in starts: kept in its transient and passed back as the context's `data`.
 - `apply_filters( 'nhrrob_social_login_domain_allowed', $allowed, $email, $user )` to let an address in past the allowed domains.
+- `apply_filters( 'nhrrob_social_login_link_allowed', $allowed, $user )` whether a user may sign in with a link by email: false by default for users with two-factor in NHR Secure (`TwoFactor::is_on()`) or the Two Factor plugin (`Two_Factor_Core::is_user_using_two_factor()`), since a login here skips the code.
 - `do_action( 'nhrrob_social_login_enqueue', $handle )` after the app's script; the add-on's script adds `{ groups, screens }` through the `nhrrobSocialLogin.app` JS filter.
 
 These stay as they are once an add-on uses them.
@@ -113,4 +114,4 @@ The blog (`nhrrob/nazmulrobin_blog`) requires the plugin by these tags with Comp
 
 ## WordPress.org listing
 
-`.wordpress-org/` holds the icon, banners and screenshots. The icon and banners are made from `docs/wporg/icon.html` and `banner.html` with `node docs/wporg/render.mjs` (Playwright). Screenshots come from the local dev site with sample data, never from production, one of them in dark mode.
+`.wordpress-org/` holds the icon, banners and screenshots, and `blueprints/blueprint.json` for the listing's Playground preview (it installs the plugin from WordPress.org by its slug, so it works only once the plugin is listed). The icon and banners are made from `docs/wporg/icon.html` and `banner.html` with `node docs/wporg/render.mjs` (Playwright). Screenshots come from the local dev site with sample data, never from production, one of them in dark mode.

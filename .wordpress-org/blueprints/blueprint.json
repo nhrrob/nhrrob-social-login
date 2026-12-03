@@ -1,0 +1,12 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/options-general.php?page=nhrrob-social-login",
+  "preferredVersions": {
+    "wp": "latest",
+    "php": "8.2"
+  },
+  "login": true,
+  "plugins": [
+    "nhrrob-social-login"
+  ]
+}

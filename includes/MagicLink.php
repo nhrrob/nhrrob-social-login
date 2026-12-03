@@ -22,7 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * scanner that opens links does not use the token up; a cookie set when the
  * page opens ties the press to that browser. The answer is the
  * same whether or not the address has an account. Requests are limited per
- * address and per IP address.
+ * address and per IP address. Users with two-factor switched on never get
+ * a link: a login here skips the code, so their inbox alone would do.
  */
 class MagicLink {
 
@@ -138,6 +139,7 @@ class MagicLink {
 		$to     = isset( $_REQUEST['redirect_to'] ) ? esc_url_raw( wp_unslash( $_REQUEST['redirect_to'] ) ) : '';
 		$source = isset( $_REQUEST['source'] ) ? sanitize_key( wp_unslash( $_REQUEST['source'] ) ) : 'login';
 		// phpcs:enable
+		$source = in_array( $source, Login::SOURCES, true ) ? $source : 'login';
 
 		if ( ! is_email( $email ) ) {
 			$this->form( __( 'That is not an email address.', 'nhrrob-social-login' ) );
@@ -151,7 +153,7 @@ class MagicLink {
 
 		$user = get_user_by( 'email', $email );
 
-		if ( ( $user || Settings::create_accounts() ) && Accounts::domain_allowed( $email, $user ? $user : null ) ) {
+		if ( ( $user || Settings::create_accounts() ) && self::may_use( $user ) && Accounts::domain_allowed( $email, $user ? $user : null ) ) {
 			$token = Jwt::random();
 
 			set_transient(
@@ -250,7 +252,39 @@ class MagicLink {
 			Login::fail( $user->get_error_code() );
 		}
 
+		// Checked again: the user may have switched two-factor on since the link was sent.
+		if ( ! self::may_use( $user ) ) {
+			Login::fail( 'two_factor' );
+		}
+
 		Login::log_in( $user, 'email', $created, (string) $saved['redirect_to'], in_array( $saved['source'], Login::SOURCES, true ) ? $saved['source'] : 'login' );
+	}
+
+	/**
+	 * Whether a user may sign in with a link: anyone without two-factor, as
+	 * NHR Secure or the Two Factor plugin keeps it. Without two-factor, the
+	 * inbox already opens the account through "Lost your password?". No user
+	 * yet (a new account) may.
+	 *
+	 * @param \WP_User|false|null $user User, or none.
+	 * @return bool
+	 */
+	public static function may_use( $user ) {
+		if ( ! $user ) {
+			return true;
+		}
+
+		$two_factor = ( is_callable( [ '\NHRRob\Secure\Services\TwoFactor', 'is_on' ] ) && \NHRRob\Secure\Services\TwoFactor::is_on( $user->ID ) )
+			|| ( is_callable( [ '\Two_Factor_Core', 'is_user_using_two_factor' ] ) && \Two_Factor_Core::is_user_using_two_factor( $user->ID ) );
+
+		/**
+		 * Whether a user may sign in with a link by email. Return false for a
+		 * user with two-factor from a plugin this one does not know.
+		 *
+		 * @param bool     $allowed Whether the user has no two-factor that this plugin knows of.
+		 * @param \WP_User $user    The user.
+		 */
+		return (bool) apply_filters( 'nhrrob_social_login_link_allowed', ! $two_factor, $user );
 	}
 
 	/**

@@ -4,13 +4,17 @@ Tags: social login, google login, login, comments, magic link
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Log in, and comment, with Google, Microsoft, Apple, GitHub, Facebook, X, LinkedIn or a link by email.
 
 == Description ==
+
+🚀 [GitHub Repository](https://github.com/nhrrob/nhrrob-social-login) – Found a bug or have a feature request? Let us know!  
+💬 [Slack Community](https://join.slack.com/t/nhrrob/shared_invite/zt-2m3nyrl1f-eKv7wwJzsiALcg0nY6~e0Q) – Got questions or just want to chat? Come hang out with us on Slack!
+
 NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Facebook, X and LinkedIn) to the login form and above the comment form, so nobody has to type a password, or a name and email for every comment.
 
 ### How it works
@@ -22,7 +26,7 @@ NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Face
 
 ### Everything in it
 - **Seven providers**: Google, Microsoft (personal, work and school accounts), Apple, GitHub, Facebook, X and LinkedIn, each with its own on/off, credentials (best kept in `wp-config.php`) and redirect URI.
-- **Sign-in links by email**, for readers without an account anywhere: a link that works once, for 15 minutes, with limits per address and per IP address.
+- **Sign-in links by email**, for readers without an account anywhere: a link that works once, for 15 minutes, with limits per address and per IP address. Users with two-factor switched on (NHR Secure or the Two Factor plugin) never get one, so their inbox alone is not a way past it.
 - **Google One Tap**, on posts or on every page.
 - **Profile screen**: see, link and unlink sign-in accounts, as long as another way in is left.
 - **Role of new accounts**: Subscriber by default; roles that can write posts only after a warning, and never a role that manages the site or its users.
@@ -39,6 +43,7 @@ NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Face
 On WordPress 6.9 and later the plugin registers one read-only ability, `nhrrob-social-login/get-status`: which providers are on and set up, their redirect URIs, the options, and how many users are linked. It never returns a secret, an email address or a username.
 
 == Installation ==
+
 1. Install and activate the plugin from Plugins → Add New, or upload the zip under Plugins → Add New → Upload Plugin.
 2. Go to **Settings → Social Login → Providers** and switch on a provider. Its card shows the redirect URI and links to the provider's console.
 3. At the provider, create an app or OAuth client and add that redirect URI. For Google: APIs & Services → Credentials, an OAuth client ID of type "Web application", with `https://your-site/wp-admin/admin-post.php?action=nhrrob_social_login`. The other providers use `https://your-site/nhrrob-social-login/callback/<provider>/`.
@@ -51,6 +56,7 @@ On WordPress 6.9 and later the plugin registers one read-only ability, `nhrrob-s
 The buttons appear once a provider is on and has its credentials.
 
 == External services ==
+
 The plugin talks to a sign-in provider only when someone presses its button, and only to the providers you switch on. The person's browser goes to the provider with this site's client ID and redirect URI; the provider sends them back with a one-time code, which the server exchanges, with the client ID and secret, for the account's ID, name, email address, whether the address is verified, and for some providers a picture address.
 
 - **Google** (Google LLC): accounts.google.com, oauth2.googleapis.com. [Terms](https://policies.google.com/terms), [Privacy](https://policies.google.com/privacy).
@@ -80,6 +86,7 @@ The settings, sign-ins in progress, the links to provider accounts and the pictu
 On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen and the block are built from `admin/src` with `npm install` and `npm run build`; both the source and the build are in the plugin.
 
 == Screenshots ==
+
 1. The login form with all seven providers and "Email me a sign-in link".
 2. The buttons above the comment form, and the verified mark after a commenter's name.
 3. Settings → Social Login → Providers: each provider's switch, redirect URI and credentials.
@@ -88,6 +95,9 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 6. "Sign-in accounts" on the profile screen: link and unlink.
 
 == Changelog ==
+
+= 0.3.2 =
+* Sign-in links by email are no longer sent to users with two-factor switched on in NHR Secure or the Two Factor plugin, and are refused if one is opened, so an inbox alone cannot get past two-factor. Developers: the `nhrrob_social_login_link_allowed` filter covers other two-factor plugins.
 
 = 0.3.1 =
 * The settings screen can take a shared look (colours, corners, font) and a fixed light or dark theme from another NHR plugin, and keeps its own look when none is set. Developers: the `nhr_admin_parent_menu` filter moves the screen under another menu.
