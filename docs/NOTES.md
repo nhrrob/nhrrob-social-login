@@ -1,12 +1,20 @@
-# 2026-11-24
+# Notes
 
-## Where things stood
+What was done and what is left open, one section per day, newest first.
+
+## 2026-11-25
+
+- 0.3.1: adopted the NHR UI contract (shared `--nhr-*` tokens with the old values as fallback, `nhr-app` class, `window.nhrUi.theme`, `nhr_admin_parent_menu`). The screen looks the same when nothing sets them.
+
+## 2026-11-24
+
+### Where things stood
 
 0.1.0, private, not on WordPress.org. Settings → Social Login was a classic
 Settings API screen. Open issues: #1 (Settings link), #2 (React screen), #4
-(decision log). No paid add-on was planned.
+(decision log).
 
-## What was done
+### What was done
 
 - 0.2.0: Settings → Social Login is a React app (`admin/src`, built into
   `admin/build`) with the shell, colours and dark mode of NHR Issue Reporter.
@@ -21,7 +29,7 @@ Settings API screen. Open issues: #1 (Settings link), #2 (React screen), #4
   form against a stand-in for Google's token endpoint: back on the post,
   logged in as a new Subscriber, the hook fired with `created: true`.
 
-## WordPress.org prep (`wporg-prep`)
+### WordPress.org prep (`wporg-prep`)
 
 - Plugin Check clean on the files the zip holds (`wp plugin check` with low
   severity and experimental checks), and a `plugin-check.yml` workflow.
@@ -34,13 +42,13 @@ Settings API screen. Open issues: #1 (Settings link), #2 (React screen), #4
 - `.gitattributes` and `.distignore` leave out docs, tests and dev files, and
   keep `package.json` and `admin/src`.
 
-## Release on a tag
+### Release on a tag
 
 - The tag push now also makes the GitHub release (a second job in
   `deploy-on-pushing-a-new-tag.yml`), so a release is only `git tag` and
   `git push` of the tag. Robin's request, the same in every plugin.
 
-## Submission
+### Submission
 
 - The repo is public. The readme passes WordPress.org's readme validator
   (notes only: no Upgrade Notice, no donate link).
@@ -52,7 +60,7 @@ Settings API screen. Open issues: #1 (Settings link), #2 (React screen), #4
   this zip when that review is done; then the SVN secrets and a `trunk`
   branch.
 
-## 0.3.0: the free roadmap (#11 to #22)
+### 0.3.0: the free roadmap (#11 to #22)
 
 Robin asked to complete every open issue. One branch, `release-0.3.0`, one pull request.
 
@@ -64,24 +72,21 @@ Robin asked to complete every open issue. One branch, `release-0.3.0`, one pull 
 - WooCommerce was installed on the dev site for the check (buttons in My account's login and register forms, back to the same page, Customer role for new accounts), then removed with its pages. Checkout was not opened, since it needs a cart.
 - Not checked against the real providers: no client credentials on the dev site.
 
+### Two filters for add-ons
 
-## Hooks for the Pro newsletter sync
+- 0.3.0 adds `nhrrob_social_login_button_extra` (markup after the button,
+  kept to labels, checkboxes and spans) and `nhrrob_social_login_start_data`
+  (data kept through a sign-in, passed to `nhrrob_social_login_signed_in` as
+  `data`), so a checkbox under the button can reach the sign-in it starts.
 
-- 0.3.0 adds two filters for add-ons: `nhrrob_social_login_button_extra`
-  (markup after the button, kept to labels, checkboxes and spans) and
-  `nhrrob_social_login_start_data` (data kept through a sign-in, passed to
-  `nhrrob_social_login_signed_in` as `data`). The paid add-on's newsletter
-  opt-in uses both. Made in a separate worktree while other work went on in
-  this checkout.
-
-## Listing assets for 0.3.0 (#26)
+### Listing assets for 0.3.0 (#26)
 
 - The banners said "with a Google account" and the screenshots showed the
   Google-only 0.2 screens. The banner now says "with seven providers" and
   shows all seven buttons and the sign-in link; `docs/wporg/banner.html` is
   its source, rendered with `render.mjs`.
 - Six screenshots instead of four, from the dev site with sample credentials
-  (all seven providers on, three linked users), with NHR Social Login Pro and
+  (all seven providers on, three linked users), with the other NHR plugins and
   10up Experience switched off while they were taken: the login form, the
   comment form with the verified mark, Providers, Accounts in dark mode,
   Extras, and "Sign-in accounts" on the profile. The sample settings, links

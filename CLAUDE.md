@@ -47,7 +47,7 @@ assets/login.js   moves the buttons to the top of the login form
 assets/onetap.js  One Tap's prompt and the post back
 admin/src/        the settings app (React, @wordpress/scripts): app.js, screens/ (Providers, Accounts, Extras), components/ (shell from Issue Reporter), block/ (the block's editor script)
 admin/build/      compiled, committed: index.* (the app), block.* (the block)
-docs/             DECISIONS.md (one row per decision), notes/YYYY-MM-DD.md (one per working session)
+docs/             DECISIONS.md (one row per decision), NOTES.md (one section per day, newest first)
 tests/            PHPUnit + WP_Mock
 .github/workflows/php.yml   PHPCS, then per PHP version: syntax, unit tests, smoke test
 .github/workflows/plugin-check.yml  Plugin Check on the files the zip holds
