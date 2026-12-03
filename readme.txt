@@ -69,7 +69,7 @@ The plugin talks to a sign-in provider only when someone presses its button, and
 - **LinkedIn** (LinkedIn Corporation): www.linkedin.com, api.linkedin.com. [Terms](https://www.linkedin.com/legal/user-agreement), [Privacy](https://www.linkedin.com/legal/privacy-policy).
 - **Gravatar** (Automattic Inc.), when the provider's picture is used as the avatar: once per sign-in, the server asks gravatar.com, with a hash of the email address, whether the user has a Gravatar. [Terms](https://wordpress.com/tos/), [Privacy](https://automattic.com/privacy/).
 
-Pictures from Google, GitHub and X are shown from those services' own addresses. Nothing is sent to any of them on other pages or for visitors who do not press a button.
+When the provider's picture is used as the avatar, visitors' browsers load it from that service wherever the user's avatar shows: Google (lh3.googleusercontent.com), GitHub (avatars.githubusercontent.com) or X (pbs.twimg.com). Apart from these pictures and One Tap, nothing is sent to any service for visitors who do not press a button.
 
 == Frequently Asked Questions ==
 
