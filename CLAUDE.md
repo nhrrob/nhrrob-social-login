@@ -62,6 +62,7 @@ tests/            PHPUnit + WP_Mock
 - `apply_filters( 'nhrrob_social_login_button_extra', '', $redirect_to )`: markup printed after the buttons, inside their block, through `wp_kses()` with `Buttons::EXTRA_HTML` (labels, checkboxes, spans).
 - `apply_filters( 'nhrrob_social_login_start_data', [], $redirect_to )` when a sign-in starts: kept in its transient and passed back as the context's `data`.
 - `apply_filters( 'nhrrob_social_login_domain_allowed', $allowed, $email, $user )` to let an address in past the allowed domains.
+- `apply_filters( 'nhrrob_social_login_link_allowed', $allowed, $user )` whether a user may sign in with a link by email: false by default for users with two-factor in NHR Secure (`TwoFactor::is_on()`) or the Two Factor plugin (`Two_Factor_Core::is_user_using_two_factor()`), since a login here skips the code.
 - `do_action( 'nhrrob_social_login_enqueue', $handle )` after the app's script; the add-on's script adds `{ groups, screens }` through the `nhrrobSocialLogin.app` JS filter.
 
 These stay as they are once an add-on uses them.
