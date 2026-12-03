@@ -6,7 +6,7 @@ Status: 0.3.0 (seven providers, sign-in links by email, One Tap and the rest of 
 
 **Open work is in GitHub issues**, one per feature: `agent-ready` can be built alone, `robin` waits on Robin. When asked to continue, list the open issues, check the state (`gh`, `git`), and work from #10 (the WordPress.org submission, Robin's) and #11 onwards. Close an issue in the pull request that does it.
 
-**Business documents stay out of this repo.** Prices, competitors, positioning and Pro plans live only in the private repo `nhrrob/nhrrob-social-login-pro`, in its `docs/`. This repo, its issues and its pull requests are public: at most they say that a paid add-on exists.
+**This repository is public.** Pricing, competitor research, positioning and plans for paid features stay out of it: its code, docs, issues and pull requests. They are kept privately, never here.
 
 ## Rules that are specific to this plugin
 
