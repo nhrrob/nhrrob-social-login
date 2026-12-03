@@ -2,6 +2,14 @@
 
 What was done and what is left open, one section per day, newest first.
 
+## 2026-12-04
+
+- NHR Post Insights was approved on WordPress.org, so this plugin is next (#10). `/wporg-ready` on `main` (0.3.1): Plugin Check without errors or warnings on the zip's files, PHPCS, 47 unit tests, JS lint, an unchanged build and the staging pre-release check all passed.
+- Fixed on `wporg-prep`: the PRD no longer names competitors or the paid add-on, `CLAUDE.md` has the rule that the repo is public and business notes stay out, the notes are this one file (#30), the readme has a blank line after each section heading (#31) and the GitHub and Slack links at the top (#34), CI installs WP-CLI itself (#32), a Playground blueprint (#29).
+- The dark-theme rules on `html`, `body` and `#wpfooter` stay: they load only on Settings → Social Login (#33, decision row). The reviewer is told.
+- Checked with NHR Suite 0.1.0 on the dev site, in headless Chromium: with Suite's defaults the screen keeps its own look and its place under Settings; with the shared look, the single menu and a forced dark theme it moves under NHR Suite, takes the brand colour, goes dark with its toggle hidden and paints the page behind it. No console errors. Suite's settings were put back.
+- `/wp-review full`: no blocker. Findings are in the pull request.
+
 ## 2026-11-25
 
 - 0.3.1: adopted the NHR UI contract (shared `--nhr-*` tokens with the old values as fallback, `nhr-app` class, `window.nhrUi.theme`, `nhr_admin_parent_menu`). The screen looks the same when nothing sets them.
