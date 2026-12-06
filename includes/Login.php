@@ -300,7 +300,11 @@ class Login {
 	 * @return void
 	 */
 	public static function log_in( $user, $provider, $created, $redirect_to, $source, $data = [] ) {
-		// Two-factor is left to the provider, which already checked the account.
+		// A login here never reaches the two-factor step, so users with two-factor log in with their password and code.
+		if ( ! self::allowed( $user ) ) {
+			self::fail( 'two_factor' );
+		}
+
 		wp_set_current_user( $user->ID );
 		wp_set_auth_cookie( $user->ID, true );
 
@@ -333,6 +337,33 @@ class Login {
 
 		wp_safe_redirect( $to );
 		exit;
+	}
+
+	/**
+	 * Whether a user may log in through this plugin: anyone without
+	 * two-factor, as NHR Secure or the Two Factor plugin keeps it. No user
+	 * yet (a new account) may.
+	 *
+	 * @param \WP_User|false|null $user User, or none.
+	 * @return bool
+	 */
+	public static function allowed( $user ) {
+		if ( ! $user ) {
+			return true;
+		}
+
+		$two_factor = ( is_callable( [ '\NHRRob\Secure\Services\TwoFactor', 'is_on' ] ) && \NHRRob\Secure\Services\TwoFactor::is_on( $user->ID ) )
+			|| ( is_callable( [ '\Two_Factor_Core', 'is_user_using_two_factor' ] ) && \Two_Factor_Core::is_user_using_two_factor( $user->ID ) );
+
+		/**
+		 * Whether a user may log in with a provider, One Tap or a link by
+		 * email. Return false for a user with two-factor from a plugin this
+		 * one does not know.
+		 *
+		 * @param bool     $allowed Whether the user has no two-factor that this plugin knows of.
+		 * @param \WP_User $user    The user.
+		 */
+		return (bool) apply_filters( 'nhrrob_social_login_allowed', ! $two_factor, $user );
 	}
 
 	/**
@@ -392,14 +423,14 @@ class Login {
 		}
 
 		$texts = [
-			'no_account'   => __( 'There is no account with the email address of that account.', 'nhrrob-social-login' ),
-			'linked_other' => __( 'The account with that email address is linked to a different account at that provider. Log in another way instead.', 'nhrrob-social-login' ),
-			'cancelled'    => __( 'Signing in was cancelled.', 'nhrrob-social-login' ),
-			'expired'      => __( 'That sign-in took too long or was started in another browser. Please try again.', 'nhrrob-social-login' ),
-			'unverified'   => __( 'That account has no verified email address, so it cannot sign in here.', 'nhrrob-social-login' ),
-			'domain'       => __( 'Only email addresses from this site\'s allowed domains can sign in here.', 'nhrrob-social-login' ),
-			'link_used'    => __( 'That sign-in link has expired or was already used. Ask for a new one.', 'nhrrob-social-login' ),
-			'two_factor'   => __( 'Your account uses two-factor, so a sign-in link cannot log you in. Log in with your password instead.', 'nhrrob-social-login' ),
+			'no_account' => __( 'There is no account with the email address of that account.', 'nhrrob-social-login' ),
+			'not_linked' => __( 'An account with that email address exists, but is not linked to this sign-in. Log in with your password, then link it under Profile.', 'nhrrob-social-login' ),
+			'cancelled'  => __( 'Signing in was cancelled.', 'nhrrob-social-login' ),
+			'expired'    => __( 'That sign-in took too long or was started in another browser. Please try again.', 'nhrrob-social-login' ),
+			'unverified' => __( 'That account has no verified email address, so it cannot sign in here.', 'nhrrob-social-login' ),
+			'domain'     => __( 'Only email addresses from this site\'s allowed domains can sign in here.', 'nhrrob-social-login' ),
+			'link_used'  => __( 'That sign-in link has expired or was already used. Ask for a new one.', 'nhrrob-social-login' ),
+			'two_factor' => __( 'Your account uses two-factor, so it cannot sign in this way. Log in with your password and code instead.', 'nhrrob-social-login' ),
 		];
 		$text  = isset( $texts[ $code ] ) ? $texts[ $code ] : __( 'Signing in did not work. Please try again.', 'nhrrob-social-login' );
 

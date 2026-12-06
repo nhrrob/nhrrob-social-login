@@ -2,6 +2,11 @@
 
 What was done and what is left open, one section per day, newest first.
 
+## 2026-12-06
+
+- WordPress.org's first review of 0.3.2 (#10) asked about nonces, phoning home (the Gravatar check, provider pictures) and creating or logging in users (two-factor, linking by email, roles). Fixed in 0.3.3, with Robin's choices: no linking by email (profile only), every sign-in refused for users with two-factor, new accounts only with read-only roles, the avatar off by default without the Gravatar check. Decision rows added, the old ones struck.
+- Not changed, explained in the reply instead: starting a sign-in has no WordPress nonce, since logged-out visitors on cached pages would get stale ones; the OAuth `state` (random, in an HttpOnly cookie, used once) and PKCE do that job, and linking from the profile does check a nonce. `authenticate` is not run for provider sign-ins, since captcha and password checks hooked there would refuse every one; `wp_login` still fires.
+
 ## 2026-12-04
 
 - NHR Post Insights was approved on WordPress.org, so this plugin is next (#10). `/wporg-ready` on `main` (0.3.1): Plugin Check without errors or warnings on the zip's files, PHPCS, 47 unit tests, JS lint, an unchanged build and the staging pre-release check all passed.

@@ -1,5 +1,5 @@
 <?php
-// The Two Factor plugin's class, as far as MagicLink uses it.
+// The Two Factor plugin's class, as far as Login uses it.
 namespace {
 	if ( ! class_exists( 'Two_Factor_Core' ) ) {
 		class Two_Factor_Core {
@@ -14,15 +14,15 @@ namespace {
 
 namespace NHRRob\SocialLogin\Tests {
 
-	use NHRRob\SocialLogin\MagicLink;
+	use NHRRob\SocialLogin\Login;
 	use PHPUnit\Framework\TestCase;
 	use WP_Mock;
 
 	/**
-	 * Sign-in links never log in someone with two-factor switched on, since a
+	 * No sign-in here logs in someone with two-factor switched on, since a
 	 * login here skips the code.
 	 */
-	class MagicLinkTest extends TestCase {
+	class TwoFactorTest extends TestCase {
 
 		protected function setUp(): void {
 			WP_Mock::setUp();
@@ -40,27 +40,27 @@ namespace NHRRob\SocialLogin\Tests {
 			return $user;
 		}
 
-		public function test_a_new_account_may_use_a_link() {
-			$this->assertTrue( MagicLink::may_use( false ) );
-			$this->assertTrue( MagicLink::may_use( null ) );
+		public function test_a_new_account_may_log_in() {
+			$this->assertTrue( Login::allowed( false ) );
+			$this->assertTrue( Login::allowed( null ) );
 		}
 
-		public function test_a_user_without_two_factor_may_use_a_link() {
-			$this->assertTrue( MagicLink::may_use( $this->user( 1 ) ) );
+		public function test_a_user_without_two_factor_may_log_in() {
+			$this->assertTrue( Login::allowed( $this->user( 1 ) ) );
 		}
 
 		public function test_a_user_with_two_factor_may_not() {
 			\Two_Factor_Core::$using = [ 1 ];
 
-			$this->assertFalse( MagicLink::may_use( $this->user( 1 ) ) );
-			$this->assertTrue( MagicLink::may_use( $this->user( 2 ) ) );
+			$this->assertFalse( Login::allowed( $this->user( 1 ) ) );
+			$this->assertTrue( Login::allowed( $this->user( 2 ) ) );
 		}
 
 		public function test_another_two_factor_plugin_can_say_no() {
 			$user = $this->user( 3 );
-			WP_Mock::onFilter( 'nhrrob_social_login_link_allowed' )->with( true, $user )->reply( false );
+			WP_Mock::onFilter( 'nhrrob_social_login_allowed' )->with( true, $user )->reply( false );
 
-			$this->assertFalse( MagicLink::may_use( $user ) );
+			$this->assertFalse( Login::allowed( $user ) );
 		}
 	}
 }
