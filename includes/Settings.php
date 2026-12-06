@@ -37,17 +37,16 @@ class Settings {
 	 */
 	public static function defaults() {
 		return [
-			'create_accounts'    => false,
-			'new_user_role'      => 'subscriber',
-			'allow_author_roles' => false,
-			'login_redirect'     => '',
-			'signup_redirect'    => '',
-			'allowed_domains'    => [],
-			'use_avatar'         => true,
-			'one_tap'            => 'off',
-			'notify_admin'       => false,
-			'magic_link'         => false,
-			'verified_mark'      => false,
+			'create_accounts' => false,
+			'new_user_role'   => 'subscriber',
+			'login_redirect'  => '',
+			'signup_redirect' => '',
+			'allowed_domains' => [],
+			'use_avatar'      => false,
+			'one_tap'         => 'off',
+			'notify_admin'    => false,
+			'magic_link'      => false,
+			'verified_mark'   => false,
 		];
 	}
 
@@ -96,17 +95,16 @@ class Settings {
 		$role     = isset( $input['new_user_role'] ) ? sanitize_key( (string) $input['new_user_role'] ) : '';
 		$one_tap  = isset( $input['one_tap'] ) ? sanitize_key( (string) $input['one_tap'] ) : '';
 
-		$clean['create_accounts']    = ! empty( $input['create_accounts'] );
-		$clean['new_user_role']      = '' !== $role ? $role : $defaults['new_user_role'];
-		$clean['allow_author_roles'] = ! empty( $input['allow_author_roles'] );
-		$clean['login_redirect']     = isset( $input['login_redirect'] ) ? esc_url_raw( trim( (string) $input['login_redirect'] ) ) : '';
-		$clean['signup_redirect']    = isset( $input['signup_redirect'] ) ? esc_url_raw( trim( (string) $input['signup_redirect'] ) ) : '';
-		$clean['allowed_domains']    = self::domains( isset( $input['allowed_domains'] ) ? $input['allowed_domains'] : [] );
-		$clean['use_avatar']         = array_key_exists( 'use_avatar', $input ) ? (bool) $input['use_avatar'] : $defaults['use_avatar'];
-		$clean['one_tap']            = in_array( $one_tap, self::ONE_TAP, true ) ? $one_tap : 'off';
-		$clean['notify_admin']       = ! empty( $input['notify_admin'] );
-		$clean['magic_link']         = ! empty( $input['magic_link'] );
-		$clean['verified_mark']      = ! empty( $input['verified_mark'] );
+		$clean['create_accounts'] = ! empty( $input['create_accounts'] );
+		$clean['new_user_role']   = '' !== $role ? $role : $defaults['new_user_role'];
+		$clean['login_redirect']  = isset( $input['login_redirect'] ) ? esc_url_raw( trim( (string) $input['login_redirect'] ) ) : '';
+		$clean['signup_redirect'] = isset( $input['signup_redirect'] ) ? esc_url_raw( trim( (string) $input['signup_redirect'] ) ) : '';
+		$clean['allowed_domains'] = self::domains( isset( $input['allowed_domains'] ) ? $input['allowed_domains'] : [] );
+		$clean['use_avatar']      = ! empty( $input['use_avatar'] );
+		$clean['one_tap']         = in_array( $one_tap, self::ONE_TAP, true ) ? $one_tap : 'off';
+		$clean['notify_admin']    = ! empty( $input['notify_admin'] );
+		$clean['magic_link']      = ! empty( $input['magic_link'] );
+		$clean['verified_mark']   = ! empty( $input['verified_mark'] );
 
 		return $clean;
 	}

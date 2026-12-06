@@ -39,7 +39,7 @@ class SettingsTest extends TestCase {
 		$this->assertSame( 'secret', $clean['google_client_secret'] );
 		$this->assertTrue( $clean['create_accounts'] );
 		$this->assertSame( 'subscriber', $clean['new_user_role'] );
-		$this->assertTrue( $clean['use_avatar'] );
+		$this->assertFalse( $clean['use_avatar'] );
 		$this->assertSame( 'off', $clean['one_tap'] );
 	}
 

@@ -22,7 +22,6 @@ function pick( settings ) {
 	return {
 		create_accounts: settings.create_accounts,
 		new_user_role: settings.new_user_role,
-		allow_author_roles: settings.allow_author_roles,
 		login_redirect: settings.login_redirect,
 		signup_redirect: settings.signup_redirect,
 		allowed_domains: settings.allowed_domains,
@@ -33,10 +32,6 @@ export default function Accounts( { data, setData } ) {
 	const [ save, saving ] = useSave( setData );
 	const [ values, setValues ] = useState( () => pick( data.settings ) );
 	const set = ( name, value ) => setValues( { ...values, [ name ]: value } );
-
-	const roles = data.roles.filter(
-		( r ) => values.allow_author_roles || ! r.writes
-	);
 
 	const submit = () => {
 		const settings = { ...values };
@@ -95,10 +90,13 @@ export default function Accounts( { data, setData } ) {
 						help={
 							data.woocommerce
 								? __(
-										"Sign-ins from WooCommerce's forms get its Customer role.",
+										"Only roles that do no more than read. Sign-ins from WooCommerce's forms get its Customer role.",
 										'nhrrob-social-login'
 								  )
-								: ''
+								: __(
+										'Only roles that do no more than read.',
+										'nhrrob-social-login'
+								  )
 						}
 					>
 						<div className={ P + 'select' }>
@@ -109,7 +107,7 @@ export default function Accounts( { data, setData } ) {
 									set( 'new_user_role', e.target.value )
 								}
 							>
-								{ roles.map( ( r ) => (
+								{ data.roles.map( ( r ) => (
 									<option key={ r.name } value={ r.name }>
 										{ r.label }
 									</option>
@@ -117,43 +115,6 @@ export default function Accounts( { data, setData } ) {
 							</select>
 						</div>
 					</Field>
-
-					<label
-						className={ P + 'check' }
-						htmlFor={ P + 'allow-authors' }
-					>
-						<input
-							id={ P + 'allow-authors' }
-							type="checkbox"
-							checked={ values.allow_author_roles }
-							onChange={ ( e ) => {
-								const on = e.target.checked;
-								const current = data.roles.find(
-									( r ) => r.name === values.new_user_role
-								);
-								setValues( {
-									...values,
-									allow_author_roles: on,
-									new_user_role:
-										! on && current && current.writes
-											? 'subscriber'
-											: values.new_user_role,
-								} );
-							} }
-						/>
-						<span>
-							<strong>
-								{ __(
-									'Also offer roles that can write posts',
-									'nhrrob-social-login'
-								) }
-							</strong>{ ' ' }
-							{ __(
-								'Anyone with an account at a provider could then sign up as, say, an Author. Roles that can manage the site or its users are never offered.',
-								'nhrrob-social-login'
-							) }
-						</span>
-					</label>
 				</Step>
 
 				<Step
@@ -265,7 +226,7 @@ export default function Accounts( { data, setData } ) {
 
 			<Note>
 				{ __(
-					'Only email addresses the provider has verified are accepted. A user linked to one account at a provider is never linked to another one there.',
+					'Only email addresses the provider has verified are accepted. An existing user links a provider on their profile screen; a sign-in never takes over an account by its email address.',
 					'nhrrob-social-login'
 				) }
 			</Note>

@@ -4,7 +4,7 @@ Tags: social login, google login, login, comments, magic link
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,19 +20,19 @@ NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Face
 ### How it works
 - **Login form**: the buttons at the top of the form. It works on a moved login page too, such as the one NHR Secure sets up.
 - **Comment form**: a visitor who is not logged in sees the buttons, and comes back to the same post, logged in.
-- **Who gets in**: the user already linked to that account; otherwise the user with its email address, which is then linked; otherwise, when **New users** is on, a new account. Only email addresses the provider has verified are accepted.
+- **Who gets in**: the user already linked to that account, or, when **New users** is on, a new account. An existing user links a provider on their profile screen first: a sign-in never takes over an account because the email address matches. Only email addresses the provider has verified are accepted.
 - **Registration stays closed**: new accounts are made only through the plugin. WordPress's own registration form ("Anyone can register" under Settings → General) can stay off, which keeps it away from bots.
-- **Two-factor**: a social sign-in is not asked for another code, since the provider has already checked the account. WordPress's login event still fires, so activity logs and login alerts record it.
+- **Two-factor**: users with two-factor switched on (NHR Secure or the Two Factor plugin) cannot sign in through this plugin, since it would skip their code; they log in with their password and code. Every sign-in goes through WordPress's own `wp_signon()`, so security plugins' checks (lockouts, expired accounts) apply, and activity logs and login alerts record it.
 
 ### Everything in it
 - **Seven providers**: Google, Microsoft (personal, work and school accounts), Apple, GitHub, Facebook, X and LinkedIn, each with its own on/off, credentials (best kept in `wp-config.php`) and redirect URI.
 - **Sign-in links by email**, for readers without an account anywhere: a link that works once, for 15 minutes, with limits per address and per IP address. Users with two-factor switched on (NHR Secure or the Two Factor plugin) never get one, so their inbox alone is not a way past it.
 - **Google One Tap**, on posts or on every page.
 - **Profile screen**: see, link and unlink sign-in accounts, as long as another way in is left.
-- **Role of new accounts**: Subscriber by default; roles that can write posts only after a warning, and never a role that manages the site or its users.
+- **Role of new accounts**: Subscriber by default, or another role that can do no more than read.
 - **Redirects** after logging in and after signing up.
 - **Allowed email domains**, as a setting or the `NHRROB_SOCIAL_LOGIN_ALLOWED_DOMAINS` constant.
-- **The provider's picture as the avatar** for users without a Gravatar.
+- **The provider's picture as the avatar**, off until you switch it on.
 - **A verified mark** on comments from users who signed in with a provider.
 - **An email to you** about each new account.
 - **Anywhere**: the "Social login buttons" block and the `[nhrrob_social_login]` shortcode, with `label` and `redirect`.
@@ -67,14 +67,13 @@ The plugin talks to a sign-in provider only when someone presses its button, and
 - **Facebook** (Meta Platforms, Inc.): www.facebook.com, graph.facebook.com. [Terms](https://www.facebook.com/terms.php), [Privacy](https://www.facebook.com/privacy/policy/).
 - **X** (X Corp.): x.com, api.x.com. [Terms](https://x.com/tos), [Privacy](https://x.com/privacy).
 - **LinkedIn** (LinkedIn Corporation): www.linkedin.com, api.linkedin.com. [Terms](https://www.linkedin.com/legal/user-agreement), [Privacy](https://www.linkedin.com/legal/privacy-policy).
-- **Gravatar** (Automattic Inc.), when the provider's picture is used as the avatar: once per sign-in, the server asks gravatar.com, with a hash of the email address, whether the user has a Gravatar. [Terms](https://wordpress.com/tos/), [Privacy](https://automattic.com/privacy/).
 
-When the provider's picture is used as the avatar, visitors' browsers load it from that service wherever the user's avatar shows: Google (lh3.googleusercontent.com), GitHub (avatars.githubusercontent.com) or X (pbs.twimg.com). Apart from these pictures and One Tap, nothing is sent to any service for visitors who do not press a button.
+When you switch on the provider's picture as the avatar (it is off by default), visitors' browsers load it from that service wherever the user's avatar shows: Google (lh3.googleusercontent.com), GitHub (avatars.githubusercontent.com) or X (pbs.twimg.com). Apart from these pictures and One Tap, nothing is sent to any service for visitors who do not press a button.
 
 == Frequently Asked Questions ==
 
 = Can someone take over an account by using an account with its email address? =
-Only with an address the provider has verified, which means they control it. A user already linked to one account at a provider is never linked to a second one there; that sign-in is refused. For Microsoft work and school accounts the address is taken only with the `xms_edov` claim, which you add as an optional claim in the app registration, since an organisation can type any address there.
+No. A provider account signs in only as the user it is linked to, and a user links it on their own profile screen while logged in. A sign-in with an address that belongs to an existing, unlinked user is refused, since an address can change hands. For Microsoft work and school accounts the address is taken only with the `xms_edov` claim, which you add as an optional claim in the app registration, since an organisation can type any address there.
 
 = What is stored? =
 The settings in one option. For each linked user, the provider account's ID in user meta (`nhrrob_social_login_<provider>_sub`), and the picture address. Sign-ins and sign-in links in progress are kept for 10 and 15 minutes in transients, with a cookie that ties them to the browser.
@@ -95,6 +94,13 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 6. "Sign-in accounts" on the profile screen: link and unlink.
 
 == Changelog ==
+
+= 0.3.3 =
+* A sign-in with a provider no longer links itself to an existing user with the same email address: users link providers on their profile screen.
+* Users with two-factor switched on in NHR Secure or the Two Factor plugin cannot sign in with a provider or One Tap either, only with their password and code. Developers: the `nhrrob_social_login_link_allowed` filter is now `nhrrob_social_login_allowed` and covers every way in.
+* New accounts can only get a role that does no more than read, such as Subscriber or WooCommerce's Customer. The option to offer roles that can write posts is gone.
+* Sign-ins go through WordPress's `wp_signon()`, so security plugins' login checks, such as lockouts and expired accounts, apply to them too.
+* The provider's picture as the avatar is off by default, and the plugin no longer asks Gravatar whether a user has an image.
 
 = 0.3.2 =
 * Sign-in links by email are no longer sent to users with two-factor switched on in NHR Secure or the Two Factor plugin, and are refused if one is opened, so an inbox alone cannot get past two-factor. Developers: the `nhrrob_social_login_link_allowed` filter covers other two-factor plugins.

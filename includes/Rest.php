@@ -112,10 +112,8 @@ class Rest {
 
 		$next = Settings::sanitize( $next );
 
-		if ( $next['new_user_role'] !== $stored['new_user_role'] || $next['allow_author_roles'] !== $stored['allow_author_roles'] ) {
-			if ( ! Accounts::safe_role( $next['new_user_role'], $next['allow_author_roles'] ) ) {
-				return new \WP_Error( 'nhrrob_social_login_role', __( 'That role can write posts or manage the site. Pick another, or tick the warning to allow roles that can write posts.', 'nhrrob-social-login' ), [ 'status' => 400 ] );
-			}
+		if ( $next['new_user_role'] !== $stored['new_user_role'] && ! Accounts::safe_role( $next['new_user_role'] ) ) {
+			return new \WP_Error( 'nhrrob_social_login_role', __( 'New accounts can only get a role that does no more than read, such as Subscriber.', 'nhrrob-social-login' ), [ 'status' => 400 ] );
 		}
 
 		// Autoloaded: every page asks whether the buttons can be shown.
@@ -176,7 +174,7 @@ class Rest {
 	}
 
 	/**
-	 * The roles a new account may get: name, label and whether it can write posts.
+	 * The roles a new account may get: name and label.
 	 *
 	 * @return array
 	 */
@@ -184,11 +182,10 @@ class Rest {
 		$roles = [];
 
 		foreach ( wp_roles()->get_names() as $name => $label ) {
-			if ( Accounts::safe_role( $name, true ) ) {
+			if ( Accounts::safe_role( $name ) ) {
 				$roles[] = [
-					'name'   => $name,
-					'label'  => translate_user_role( $label ),
-					'writes' => ! Accounts::safe_role( $name, false ),
+					'name'  => $name,
+					'label' => translate_user_role( $label ),
 				];
 			}
 		}

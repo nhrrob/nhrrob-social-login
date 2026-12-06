@@ -2,7 +2,7 @@
 
 Slug `nhrrob-social-login` · display name "NHR Social Login" · settings under **Settings → Social Login**.
 
-Status: 0.3.2 (seven providers, sign-in links by email, One Tap and the rest of the first roadmap), public repo since 2026-11-24, ready for WordPress.org since 2026-12-04 (`/wporg-ready` and a full review), to be submitted by Robin now that NHR Post Insights is approved (#10). `.ai/PRD.md` holds the scope and what was left out on purpose, `docs/DECISIONS.md` why things are the way they are: read both before proposing a feature.
+Status: 0.3.3 (seven providers, sign-in links by email, One Tap and the rest of the first roadmap), public repo since 2026-11-24, ready for WordPress.org since 2026-12-04 (`/wporg-ready` and a full review), to be submitted by Robin now that NHR Post Insights is approved (#10). `.ai/PRD.md` holds the scope and what was left out on purpose, `docs/DECISIONS.md` why things are the way they are: read both before proposing a feature.
 
 **Open work is in GitHub issues**, one per feature: `agent-ready` can be built alone, `robin` waits on Robin. When asked to continue, list the open issues, check the state (`gh`, `git`), and work from #10 (the WordPress.org submission, Robin's) and #11 onwards. Close an issue in the pull request that does it.
 
@@ -11,11 +11,12 @@ Status: 0.3.2 (seven providers, sign-in links by email, One Tap and the rest of 
 ## Rules that are specific to this plugin
 
 1. **Secrets never leave the server**: no page, ability or REST answer contains a client secret or Apple's private key (fields marked `secret` in a provider's `fields()`). The settings screen never fills a secret field; an empty field keeps the stored one.
-2. **Only verified email addresses** are accepted (each provider decides in its class how it knows; Microsoft work accounts need `xms_edov`), and an account is linked by the provider's account ID in `nhrrob_social_login_<provider>_sub` (Google's key is unchanged). A user linked to one ID at a provider is never relinked to another (`linked_other`).
+2. **Only verified email addresses** are accepted (each provider decides in its class how it knows; Microsoft work accounts need `xms_edov`), and an account is linked by the provider's account ID in `nhrrob_social_login_<provider>_sub` (Google's key is unchanged). A provider account signs in only as the user linked to it, linked on the profile screen; an existing user with the same address is refused (`not_linked`). Only a sign-in link by email finds a user by address.
 3. **A sign-in is accepted once, in the browser that started it**: state in an HttpOnly, SameSite=Lax cookie and a transient named after its hash, plus PKCE (S256) and an ID-token nonce wherever the provider takes them. Checked in `Login::finish()` and each provider's `check_claims()`. Apple answers with a cross-site POST, which drops the Lax cookie, so `Login::posted_back()` turns it into a 303 GET. One Tap's token comes through the browser, so its RS256 signature is checked against Google's keys, and its nonce against a cookie. A sign-in link works once, after a button press, in the browser that opened it.
-4. **New accounts only through the plugin's own setting**, as Subscribers unless the owner picks another role (`Accounts::safe_role()`: never a role with `manage_options`, `promote_users`, `edit_users` or `create_users`; one with `edit_posts` only after the warning is ticked). Never through "Anyone can register", which can stay off.
-5. **Redirects**: only `wp_safe_redirect()` after `wp_validate_redirect()`, with an explicit fallback for an empty address (dashboard for authors, home for everyone else).
-6. **Identifiers**: namespace `NHRRob\SocialLogin\`, class `NHRRob_Social_Login`, constants `NHRROB_SOCIAL_LOGIN_*`, option and meta prefix `nhrrob_social_login_`, CSS prefix `nhrrob-social-login`, text domain `nhrrob-social-login`.
+4. **New accounts only through the plugin's own setting**, as Subscribers unless the owner picks another role that can do no more than `read` (`Accounts::safe_role()`). Never through "Anyone can register", which can stay off.
+5. **Logging in**: only `Login::log_in()`, through `wp_signon()` (`Login::verified_user()` hands it the user on `authenticate`), so security plugins' checks apply; never `wp_set_auth_cookie()` directly. It refuses users with two-factor switched on (`Login::allowed()`), since no login here reaches the code.
+6. **Redirects**: only `wp_safe_redirect()` after `wp_validate_redirect()`, with an explicit fallback for an empty address (dashboard for authors, home for everyone else).
+7. **Identifiers**: namespace `NHRRob\SocialLogin\`, class `NHRRob_Social_Login`, constants `NHRROB_SOCIAL_LOGIN_*`, option and meta prefix `nhrrob_social_login_`, CSS prefix `nhrrob-social-login`, text domain `nhrrob-social-login`.
 
 ## Layout
 
@@ -32,7 +33,7 @@ includes/
   Accounts.php      user_for(): linked user, else by email, else a new account; domains, roles
   Buttons.php       the buttons on the login and comment forms; render() for everything else
   Profile.php       "Sign-in accounts" on the profile screen: link, unlink
-  Avatar.php        the provider's picture for users without a Gravatar (asked once, at sign-in)
+  Avatar.php        the provider's picture as the avatar, when switched on (off by default)
   Shortcode.php     [nhrrob_social_login] and the nhrrob-social-login/buttons block (server-rendered)
   OneTap.php        Google One Tap
   WooCommerce.php   the buttons on My account and checkout
@@ -62,7 +63,7 @@ tests/            PHPUnit + WP_Mock
 - `apply_filters( 'nhrrob_social_login_button_extra', '', $redirect_to )`: markup printed after the buttons, inside their block, through `wp_kses()` with `Buttons::EXTRA_HTML` (labels, checkboxes, spans).
 - `apply_filters( 'nhrrob_social_login_start_data', [], $redirect_to )` when a sign-in starts: kept in its transient and passed back as the context's `data`.
 - `apply_filters( 'nhrrob_social_login_domain_allowed', $allowed, $email, $user )` to let an address in past the allowed domains.
-- `apply_filters( 'nhrrob_social_login_link_allowed', $allowed, $user )` whether a user may sign in with a link by email: false by default for users with two-factor in NHR Secure (`TwoFactor::is_on()`) or the Two Factor plugin (`Two_Factor_Core::is_user_using_two_factor()`), since a login here skips the code.
+- `apply_filters( 'nhrrob_social_login_allowed', $allowed, $user )` whether a user may log in through the plugin at all (provider, One Tap, link by email): false by default for users with two-factor in NHR Secure (`TwoFactor::is_on()`) or the Two Factor plugin (`Two_Factor_Core::is_user_using_two_factor()`), since a login here skips the code.
 - `do_action( 'nhrrob_social_login_enqueue', $handle )` after the app's script; the add-on's script adds `{ groups, screens }` through the `nhrrobSocialLogin.app` JS filter.
 
 These stay as they are once an add-on uses them.
@@ -71,9 +72,9 @@ These stay as they are once an add-on uses them.
 
 | Where | Holds |
 |---|---|
-| option `nhrrob_social_login_settings` | per provider `<id>_enabled` and its fields (`<id>_client_id`, `<id>_client_secret`; Apple `apple_team_id`, `apple_key_id`, `apple_private_key`) when not in wp-config.php; `create_accounts`, `new_user_role`, `allow_author_roles`, `login_redirect`, `signup_redirect`, `allowed_domains`, `use_avatar`, `one_tap`, `notify_admin`, `magic_link`, `verified_mark` |
+| option `nhrrob_social_login_settings` | per provider `<id>_enabled` and its fields (`<id>_client_id`, `<id>_client_secret`; Apple `apple_team_id`, `apple_key_id`, `apple_private_key`) when not in wp-config.php; `create_accounts`, `new_user_role`, `login_redirect`, `signup_redirect`, `allowed_domains`, `use_avatar`, `one_tap`, `notify_admin`, `magic_link`, `verified_mark` |
 | user meta `nhrrob_social_login_<provider>_sub` | the linked account's ID at that provider (Google: `nhrrob_social_login_google_sub`, as before) |
-| user meta `nhrrob_social_login_picture`, `_gravatar` | the provider's picture address; whether Gravatar has an image (`yes`/`no`, asked once) |
+| user meta `nhrrob_social_login_picture` | the provider's picture address (`_gravatar`, from before 0.3.3, is only deleted on uninstall) |
 | user meta `nhrrob_social_login_no_password` | set on accounts the plugin made, until they set a password: unlinking the last account is refused |
 | transient `nhrrob_social_login_<sha256 of state>`, 10 minutes | a sign-in in progress: provider, nonce, PKCE verifier, redirect_to, source, link_user, add-on data |
 | transient `nhrrob_social_login_magic_<sha256 of token>`, 15 minutes | a sign-in link: email, redirect_to, source |

@@ -133,7 +133,7 @@ export default function Extras( { data, setData } ) {
 							'nhrrob-social-login'
 						) }
 						text={ __(
-							'For users without a Gravatar, the picture from Google, GitHub or X. Gravatar is asked once, at sign-in.',
+							"For users who signed in with Google, GitHub or X, their picture there instead of the Gravatar. Visitors' browsers load it from that service.",
 							'nhrrob-social-login'
 						) }
 					/>

@@ -7,8 +7,8 @@ use PHPUnit\Framework\TestCase;
 use WP_Mock;
 
 /**
- * A Google account signs in as the user linked to it, then as the user with
- * its email address, and only when allowed as a new subscriber.
+ * A Google account signs in as the user linked to it, never as another user
+ * with its email address, and only when allowed as a new subscriber.
  */
 class AccountsTest extends TestCase {
 
@@ -55,25 +55,23 @@ class AccountsTest extends TestCase {
 		$this->assertFalse( $new );
 	}
 
-	public function testTheUserWithTheEmailIsLinkedOnce() {
-		$user = $this->user( 3 );
-		WP_Mock::userFunction( 'get_user_by' )->with( 'email', 'reader@example.com' )->andReturn( $user );
-		WP_Mock::userFunction( 'get_user_meta' )->with( 3, Login::META_SUB, true )->andReturn( '' );
-		WP_Mock::userFunction( 'update_user_meta' )->once()->with( 3, Login::META_SUB, 'google-1' );
-		WP_Mock::userFunction( 'wp_insert_user' )->never();
-
-		$this->assertSame( $user, Accounts::user_for( $this->identity(), Login::META_SUB, false ) );
-	}
-
-	public function testAUserLinkedToAnotherGoogleAccountIsNotTakenOver() {
-		WP_Mock::userFunction( 'get_user_by' )->andReturn( $this->user( 3 ) );
-		WP_Mock::userFunction( 'get_user_meta' )->andReturn( 'google-other' );
+	public function testAProviderAccountNeverTakesOverTheUserWithItsEmail() {
+		WP_Mock::userFunction( 'get_user_by' )->with( 'email', 'reader@example.com' )->andReturn( $this->user( 3 ) );
 		WP_Mock::userFunction( 'update_user_meta' )->never();
+		WP_Mock::userFunction( 'wp_insert_user' )->never();
 
 		$error = Accounts::user_for( $this->identity(), Login::META_SUB, true );
 
 		$this->assertInstanceOf( \WP_Error::class, $error );
-		$this->assertSame( 'linked_other', $error->code );
+		$this->assertSame( 'not_linked', $error->code );
+	}
+
+	public function testASignInLinkFindsTheUserByEmail() {
+		$user = $this->user( 3 );
+		WP_Mock::userFunction( 'get_user_by' )->with( 'email', 'reader@example.com' )->andReturn( $user );
+		WP_Mock::userFunction( 'update_user_meta' )->never();
+
+		$this->assertSame( $user, Accounts::user_for( $this->identity(), '', false ) );
 	}
 
 	public function testWithoutPermissionNoAccountIsCreated() {
@@ -147,35 +145,31 @@ class AccountsTest extends TestCase {
 		$this->assertFalse( Accounts::in_domains( 'no-at-sign', [ 'example.com' ] ) );
 	}
 
-	public function testRolesThatManageOrWriteAreNotGivenByDefault() {
+	public function testOnlyRolesThatReadAreGiven() {
 		$roles = [
-			'subscriber'    => [ 'read' ],
-			'author'        => [ 'read', 'edit_posts' ],
-			'administrator' => [ 'read', 'edit_posts', 'manage_options' ],
-			'shop_manager'  => [ 'read', 'edit_users' ],
+			'subscriber'    => [ 'read' => true, 'level_0' => true ],
+			'customer'      => [ 'read' => true ],
+			'author'        => [ 'read' => true, 'edit_posts' => true ],
+			'plugin_admin'  => [ 'read' => true, 'install_plugins' => true ],
+			'switched_off'  => [ 'read' => true, 'install_plugins' => false ],
 		];
 		WP_Mock::userFunction( 'get_role' )->andReturnUsing(
 			function ( $name ) use ( $roles ) {
 				if ( ! isset( $roles[ $name ] ) ) {
 					return null;
 				}
-				$caps = $roles[ $name ];
-				$role = \Mockery::mock();
-				$role->shouldReceive( 'has_cap' )->andReturnUsing(
-					function ( $cap ) use ( $caps ) {
-						return in_array( $cap, $caps, true );
-					}
-				);
+				$role               = new \stdClass();
+				$role->capabilities = $roles[ $name ];
 				return $role;
 			}
 		);
 
-		$this->assertTrue( Accounts::safe_role( 'subscriber', false ) );
-		$this->assertFalse( Accounts::safe_role( 'author', false ) );
-		$this->assertTrue( Accounts::safe_role( 'author', true ) );
-		$this->assertFalse( Accounts::safe_role( 'administrator', true ) );
-		$this->assertFalse( Accounts::safe_role( 'shop_manager', true ) );
-		$this->assertFalse( Accounts::safe_role( 'missing', true ) );
+		$this->assertTrue( Accounts::safe_role( 'subscriber' ) );
+		$this->assertTrue( Accounts::safe_role( 'customer' ) );
+		$this->assertTrue( Accounts::safe_role( 'switched_off' ) );
+		$this->assertFalse( Accounts::safe_role( 'author' ) );
+		$this->assertFalse( Accounts::safe_role( 'plugin_admin' ) );
+		$this->assertFalse( Accounts::safe_role( 'missing' ) );
 	}
 
 	public function testATakenUsernameGetsANumber() {

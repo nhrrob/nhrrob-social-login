@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * A user is linked to a provider's account by its ID, which never changes,
  * in the user meta `nhrrob_social_login_<provider>_sub` (Google's is
- * `nhrrob_social_login_google_sub`). The email address only finds a user
- * the first time.
+ * `nhrrob_social_login_google_sub`), on the profile screen. The email
+ * address finds a user only for a sign-in link by email.
  */
 class Accounts {
 
@@ -38,14 +38,13 @@ class Accounts {
 	public static function user_for( array $identity, $meta_key, $create, &$created = false, $role = 'subscriber' ) {
 		$created = false;
 		$user    = '' !== $meta_key ? self::linked_user( $meta_key, $identity['sub'] ) : false;
-		$linked  = (bool) $user;
 
 		if ( ! $user ) {
 			$user = get_user_by( 'email', $identity['email'] );
 
-			// Already linked to another account at this provider with this address: the address moved, so ask.
-			if ( $user && '' !== $meta_key && '' !== (string) get_user_meta( $user->ID, $meta_key, true ) ) {
-				return new \WP_Error( 'linked_other', '' );
+			// An address can change hands, so a provider account never takes over an existing user: they link it on their profile.
+			if ( $user && '' !== $meta_key ) {
+				return new \WP_Error( 'not_linked', '' );
 			}
 		}
 
@@ -54,10 +53,6 @@ class Accounts {
 		}
 
 		if ( $user ) {
-			if ( '' !== $meta_key && ! $linked ) {
-				update_user_meta( $user->ID, $meta_key, $identity['sub'] );
-			}
-
 			self::remember_picture( $user->ID, $identity );
 
 			return $user;
@@ -150,8 +145,7 @@ class Accounts {
 
 	/**
 	 * The role a new account gets: the setting, or WooCommerce's customer for
-	 * a sign-in from its forms. Never a role that can manage the site or its
-	 * users, and one that can write posts only when the owner allowed it.
+	 * a sign-in from its forms, when it can do no more than read.
 	 *
 	 * @param string $source Where the sign-in started.
 	 * @return string
@@ -159,30 +153,20 @@ class Accounts {
 	public static function new_role( $source = '' ) {
 		$wanted = 'woocommerce' === $source && get_role( 'customer' ) ? 'customer' : (string) Settings::value( 'new_user_role' );
 
-		return self::safe_role( $wanted, (bool) Settings::value( 'allow_author_roles' ) ) ? $wanted : 'subscriber';
+		return self::safe_role( $wanted ) ? $wanted : 'subscriber';
 	}
 
 	/**
-	 * Whether a role may be given to new accounts.
+	 * Whether a role may be given to new accounts: one with no capability
+	 * beyond reading, since anyone with an account at a provider can sign up.
 	 *
-	 * @param string $role          Role name.
-	 * @param bool   $allow_authors Whether roles that can write posts are allowed.
+	 * @param string $role Role name.
 	 * @return bool
 	 */
-	public static function safe_role( $role, $allow_authors ) {
+	public static function safe_role( $role ) {
 		$object = get_role( $role );
 
-		if ( ! $object ) {
-			return false;
-		}
-
-		foreach ( [ 'manage_options', 'promote_users', 'edit_users', 'create_users' ] as $cap ) {
-			if ( $object->has_cap( $cap ) ) {
-				return false;
-			}
-		}
-
-		return $allow_authors || ! $object->has_cap( 'edit_posts' );
+		return $object && ! array_diff( array_keys( array_filter( (array) $object->capabilities ) ), [ 'read', 'level_0' ] );
 	}
 
 	/**
