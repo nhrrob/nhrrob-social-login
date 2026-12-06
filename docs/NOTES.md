@@ -5,7 +5,8 @@ What was done and what is left open, one section per day, newest first.
 ## 2026-12-06
 
 - WordPress.org's first review of 0.3.2 (#10) asked about nonces, phoning home (the Gravatar check, provider pictures) and creating or logging in users (two-factor, linking by email, roles). Fixed in 0.3.3, with Robin's choices: no linking by email (profile only), every sign-in refused for users with two-factor, new accounts only with read-only roles, the avatar off by default without the Gravatar check. Decision rows added, the old ones struck.
-- Not changed, explained in the reply instead: starting a sign-in has no WordPress nonce, since logged-out visitors on cached pages would get stale ones; the OAuth `state` (random, in an HttpOnly cookie, used once) and PKCE do that job, and linking from the profile does check a nonce. `authenticate` is not run for provider sign-ins, since captcha and password checks hooked there would refuse every one; `wp_login` still fires.
+- Not changed, explained in the reply instead: starting a sign-in has no WordPress nonce, since logged-out visitors on cached pages would get stale ones; the OAuth `state` (random, in an HttpOnly cookie, used once) and PKCE do that job, and linking from the profile does check a nonce.
+- Logging in now goes through `wp_signon()`: `Login::verified_user()` hands it the verified user first on `authenticate`, so WordPress's password checks pass it through and security plugins' checks still run. On staging with NHR Secure 2.4.0, an account it had expired was refused (before, a social sign-in let it in), and a normal sign-in reached its `wp_login` handler. NHR Secure's bot check only looks at the login form's own POST, and its two-factor challenge only starts on a submitted password, so neither gets in the way.
 
 ## 2026-12-04
 

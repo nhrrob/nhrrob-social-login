@@ -22,7 +22,7 @@ NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Face
 - **Comment form**: a visitor who is not logged in sees the buttons, and comes back to the same post, logged in.
 - **Who gets in**: the user already linked to that account, or, when **New users** is on, a new account. An existing user links a provider on their profile screen first: a sign-in never takes over an account because the email address matches. Only email addresses the provider has verified are accepted.
 - **Registration stays closed**: new accounts are made only through the plugin. WordPress's own registration form ("Anyone can register" under Settings → General) can stay off, which keeps it away from bots.
-- **Two-factor**: users with two-factor switched on (NHR Secure or the Two Factor plugin) cannot sign in through this plugin, since it would skip their code; they log in with their password and code. WordPress's login event fires for every sign-in, so activity logs and login alerts record it.
+- **Two-factor**: users with two-factor switched on (NHR Secure or the Two Factor plugin) cannot sign in through this plugin, since it would skip their code; they log in with their password and code. Every sign-in goes through WordPress's own `wp_signon()`, so security plugins' checks (lockouts, expired accounts) apply, and activity logs and login alerts record it.
 
 ### Everything in it
 - **Seven providers**: Google, Microsoft (personal, work and school accounts), Apple, GitHub, Facebook, X and LinkedIn, each with its own on/off, credentials (best kept in `wp-config.php`) and redirect URI.
@@ -99,6 +99,7 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 * A sign-in with a provider no longer links itself to an existing user with the same email address: users link providers on their profile screen.
 * Users with two-factor switched on in NHR Secure or the Two Factor plugin cannot sign in with a provider or One Tap either, only with their password and code. Developers: the `nhrrob_social_login_link_allowed` filter is now `nhrrob_social_login_allowed` and covers every way in.
 * New accounts can only get a role that does no more than read, such as Subscriber or WooCommerce's Customer. The option to offer roles that can write posts is gone.
+* Sign-ins go through WordPress's `wp_signon()`, so security plugins' login checks, such as lockouts and expired accounts, apply to them too.
 * The provider's picture as the avatar is off by default, and the plugin no longer asks Gravatar whether a user has an image.
 
 = 0.3.2 =
