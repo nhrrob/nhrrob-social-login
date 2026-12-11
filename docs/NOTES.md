@@ -2,6 +2,10 @@
 
 What was done and what is left open, one section per day, newest first.
 
+## 2026-12-12
+
+- WordPress.org approved the plugin (#10). 0.3.4 changes no code; its tag is the first release for the WordPress.org listing.
+
 ## 2026-12-06
 
 - WordPress.org's first review of 0.3.2 (#10) asked about nonces, phoning home (the Gravatar check, provider pictures) and creating or logging in users (two-factor, linking by email, roles). Fixed in 0.3.3, with Robin's choices: no linking by email (profile only), every sign-in refused for users with two-factor, new accounts only with read-only roles, the avatar off by default without the Gravatar check. Decision rows added, the old ones struck.
