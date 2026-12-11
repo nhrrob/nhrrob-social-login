@@ -4,7 +4,7 @@ Tags: social login, google login, login, comments, magic link
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.3
+Stable tag: 0.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,9 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 6. "Sign-in accounts" on the profile screen: link and unlink.
 
 == Changelog ==
+
+= 0.3.4 =
+* First release on WordPress.org.
 
 = 0.3.3 =
 * A sign-in with a provider no longer links itself to an existing user with the same email address: users link providers on their profile screen.
