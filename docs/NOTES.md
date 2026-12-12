@@ -4,6 +4,7 @@ What was done and what is left open, one section per day, newest first.
 
 ## 2026-12-12
 
+- New listing banner (#39): option D of the five drawn in `docs/design/banner-options/` (light background, real provider buttons with their logos, the rest as round icons, a sign-in link by email). Its source is now `docs/wporg/banner.html`; both sizes re-rendered. The old one had text-only buttons in three clashing styles.
 - WordPress.org approved the plugin (#10). 0.3.4 changes no code; its tag is the first release for the WordPress.org listing.
 
 ## 2026-12-06
