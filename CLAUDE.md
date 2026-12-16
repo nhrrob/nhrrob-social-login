@@ -8,6 +8,10 @@ Status: 0.3.4 (seven providers, sign-in links by email, One Tap and the rest of 
 
 **This repository is public.** Pricing, competitor research, positioning and plans for paid features stay out of it: its code, docs, issues and pull requests. They are kept privately, never here.
 
+## Issues
+
+- **Start from an issue labelled `help wanted`.** Robin adds that label after checking an issue: it is wanted and ready to build. An issue without it is still an idea, often one an AI tool suggested, and may change or be closed, so ask on the issue before starting. Every new issue without `help wanted` gets `needs-triage` on its own (`.github/workflows/triage.yml`).
+
 ## Rules that are specific to this plugin
 
 1. **Secrets never leave the server**: no page, ability or REST answer contains a client secret or Apple's private key (fields marked `secret` in a provider's `fields()`). The settings screen never fills a secret field; an empty field keeps the stored one.
