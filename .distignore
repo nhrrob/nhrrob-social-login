@@ -1,5 +1,6 @@
 # System files
 .ai/
+.claude/
 docs/
 CLAUDE.md
 .sass-cache

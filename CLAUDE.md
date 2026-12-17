@@ -11,7 +11,7 @@ Status: 0.3.4 (seven providers, sign-in links by email, One Tap and the rest of 
 ## Issues
 
 - **Start from an issue labelled `help wanted`.** Robin adds that label after checking an issue: it is wanted and ready to build. An issue without it is still an idea, often one an AI tool suggested, and may change or be closed, so ask on the issue before starting. Every new issue without `help wanted` gets `needs-triage` on its own (`.github/workflows/triage.yml`).
-- **Reviews:** how a pull request is reviewed, step by step: `.ai/skills/review_pr.md`. Robin merges.
+- **Reviews:** with the shared `review-pr` skill; this repo's branch, blockers and commands are under "Reviews" below. Robin merges.
 
 ## Rules that are specific to this plugin
 
@@ -121,3 +121,12 @@ The blog (`nhrrob/nazmulrobin_blog`) requires the plugin by these tags with Comp
 ## WordPress.org listing
 
 `.wordpress-org/` holds the icon, banners and screenshots, and `blueprints/blueprint.json` for the listing's Playground preview (it installs the plugin from WordPress.org by its slug, so it works only once the plugin is listed). The icon and banners are made from `docs/wporg/icon.html` and `banner.html` with `node docs/wporg/render.mjs` (Playwright). Screenshots come from the local dev site with sample data, never from production, one of them in dark mode.
+
+## Reviews
+
+A pull request is reviewed with the shared `review-pr` skill from the `nhrrob` Claude Code marketplace (`nhrrob/.github`, turned on in `.claude/settings.json`). Robin merges. What this repo adds:
+
+- **Branch:** pull requests go into `main`. Merging into `main` closes the issue.
+- **Blockers:** sign-in, permissions and capability checks, nonces, REST routes, file actions, deleting data, secrets, and anything that runs on every request.
+- **Commands:** the lint, coding-standards and test commands in this file.
+- **A "no"** is recorded in `.ai/PRD.md` and `docs/DECISIONS.md`.
