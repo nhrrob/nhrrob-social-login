@@ -4,7 +4,7 @@ Tags: social login, google login, login, comments, magic link
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.4
+Stable tag: 0.3.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,10 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 6. "Sign-in accounts" on the profile screen: link and unlink.
 
 == Changelog ==
+
+= 0.3.5 =
+* Google's card shows how to get the client ID and secret in five short steps, with a link to a full guide in easy words.
+* Tested up to WordPress 7.2.
 
 = 0.3.4 =
 * First release on WordPress.org.
