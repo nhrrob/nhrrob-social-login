@@ -127,6 +127,7 @@ class Admin {
 				// Shown under the app's name; React escapes it.
 				'siteName' => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 				'version'  => NHRROB_SOCIAL_LOGIN_VERSION,
+				'profile'  => admin_url( 'profile.php#nhrrob-social-login-accounts' ),
 			]
 		);
 
