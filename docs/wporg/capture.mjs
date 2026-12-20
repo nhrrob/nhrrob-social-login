@@ -38,9 +38,9 @@ if ( pro.length ) {
 const visitor = await open( 1100, 578 );
 // Below the reading progress line of the default theme.
 const PAGE = { x: 0, y: 4, width: 1100, height: 574 };
-// Room to scroll on short pages, and no floating search box or application passwords.
+// Room to scroll on short pages, and no floating search box or the profile sections above ours.
 const tidy = ( page ) =>
-	page.addStyleTag( { content: 'body{padding-bottom:600px!important}.is-style-sticky-bottom,#application-passwords-section{display:none!important}' } );
+	page.addStyleTag( { content: 'body{padding-bottom:600px!important}.is-style-sticky-bottom,#application-passwords-section,.user-sessions-wrap{display:none!important}' } );
 const top = ( selector, above ) =>
 	visitor.locator( selector ).first().evaluate( ( el, gap ) => {
 		document.activeElement.blur();
@@ -85,7 +85,7 @@ await save( '4.png' );
 await admin.goto( SITE + '/wp-admin/profile.php' );
 await tidy( admin );
 await admin.getByRole( 'heading', { name: 'Sign-in accounts' } ).evaluate( ( el ) =>
-	window.scrollTo( 0, el.getBoundingClientRect().top + window.scrollY - 44 )
+	window.scrollTo( 0, el.getBoundingClientRect().top + window.scrollY - 34 )
 );
 await save( '6.png' );
 

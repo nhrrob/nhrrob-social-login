@@ -18,7 +18,7 @@ const SCREENS = [
 	[ 'Seven Providers, Each with a Switch', 'The card shows the address to register and links to the provider.', ADMIN ],
 	[ 'You Decide Who Gets an Account', 'New users, their role, and where they go next. Light or dark.', ADMIN ],
 	[ 'Pick How the Buttons Look', 'Full-width buttons, a row of icons, or let the plugin choose.', ADMIN ],
-	[ 'Users Link Their Own Accounts', 'On the profile screen, and they can unlink them any time.', 'wp-admin › Profile' ],
+	[ 'Users Link Their Own Accounts', 'Link or unlink a provider on the profile screen.', 'wp-admin › Profile' ],
 ];
 
 const browser = await chromium.launch( { executablePath: process.env.CHROME } );
