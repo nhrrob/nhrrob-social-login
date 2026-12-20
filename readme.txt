@@ -46,7 +46,7 @@ On WordPress 6.9 and later the plugin registers one read-only ability, `nhrrob-s
 
 1. Install and activate the plugin from Plugins → Add New, or upload the zip under Plugins → Add New → Upload Plugin.
 2. Go to **Settings → Social Login → Providers** and switch on a provider. Its card shows the redirect URI and links to the provider's console.
-3. At the provider, create an app or OAuth client and add that redirect URI. For Google: APIs & Services → Credentials, an OAuth client ID of type "Web application", with `https://your-site/wp-admin/admin-post.php?action=nhrrob_social_login`. The other providers use `https://your-site/nhrrob-social-login/callback/<provider>/`.
+3. At the provider, create an app or OAuth client and add that redirect URI. For Google: APIs & Services → Credentials, an OAuth client ID of type "Web application", with `https://your-site/wp-admin/admin-post.php?action=nhrrob_social_login` ([step by step, in easy words](https://nazmulrobin.com/products/social-login/docs/google/)). The other providers use `https://your-site/nhrrob-social-login/callback/<provider>/`.
 4. Add its credentials to `wp-config.php`, for example:
    `define( 'NHRROB_SOCIAL_LOGIN_GOOGLE_CLIENT_ID', '...' );`
    `define( 'NHRROB_SOCIAL_LOGIN_GOOGLE_CLIENT_SECRET', '...' );`

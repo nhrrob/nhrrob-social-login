@@ -107,6 +107,60 @@ function Status( { provider } ) {
 	return <Pill tone="off">{ __( 'Off', 'nhrrob-social-login' ) }</Pill>;
 }
 
+/**
+ * The short way to Google's client ID and secret, folded; the full guide is a
+ * page on our site, so it can follow Google's screens without a release.
+ *
+ * @return {Object} Details element.
+ */
+function GoogleSteps() {
+	return (
+		<details className={ P + 'provider__config' }>
+			<summary>
+				{ __(
+					'Get the ID and secret in 5 steps',
+					'nhrrob-social-login'
+				) }
+			</summary>
+			<ol className={ P + 'muted' }>
+				<li>
+					{ __(
+						'Open the console and sign in. Create a project if you have none.',
+						'nhrrob-social-login'
+					) }
+				</li>
+				<li>
+					{ __(
+						'The first time, enter your site’s name and email, and choose External.',
+						'nhrrob-social-login'
+					) }
+				</li>
+				<li>
+					{ __(
+						'Create an OAuth client with the type Web application.',
+						'nhrrob-social-login'
+					) }
+				</li>
+				<li>
+					{ __(
+						'Add the redirect URI below to it, and press Create.',
+						'nhrrob-social-login'
+					) }
+				</li>
+				<li>
+					{ __(
+						'Copy the client ID and secret here and save. Then publish the app at Google, so everyone can sign in.',
+						'nhrrob-social-login'
+					) }
+				</li>
+			</ol>
+			<External href="https://nazmulrobin.com/products/social-login/docs/google/">
+				{ __( 'Full guide', 'nhrrob-social-login' ) }
+			</External>
+		</details>
+	);
+}
+
 function ProviderCard( { provider, values, setValues } ) {
 	const toast = useToast();
 	const set = ( name, value ) => setValues( { ...values, [ name ]: value } );
@@ -177,6 +231,7 @@ function ProviderCard( { provider, values, setValues } ) {
 							{ __( 'Open the console', 'nhrrob-social-login' ) }
 						</External>
 					</p>
+					{ provider.id === 'google' && <GoogleSteps /> }
 					<Field
 						id={ P + provider.id + '-redirect' }
 						label={ __( 'Redirect URI', 'nhrrob-social-login' ) }

@@ -118,6 +118,8 @@ Releases are made by hand, as in Secure and Post Insights; nothing is tagged on 
 
 The blog (`nhrrob/nazmulrobin_blog`) requires the plugin by these tags with Composer, so a release reaches it in Dependabot's next pull request.
 
+Before a release, check that the Google setup guide the Providers screen links to (`nazmulrobin.com/products/social-login/docs/google/`) is live and, like the five steps in `GoogleSteps` (`Providers.js`), still matches Google's screens.
+
 ## WordPress.org listing
 
 `.wordpress-org/` holds the icon, banners and screenshots, and `blueprints/blueprint.json` for the listing's Playground preview (it installs the plugin from WordPress.org by its slug, so it works only once the plugin is listed). The icon and banners are made from `docs/wporg/icon.html` and `banner.html` with `node docs/wporg/render.mjs` (Playwright). Screenshots come from the local dev site with sample data, never from production, one of them in dark mode.
