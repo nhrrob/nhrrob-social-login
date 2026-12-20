@@ -1,4 +1,4 @@
-# NHR Social Login
+# NHR Social Login – AI-Ready Google, Apple & Email Login
 
 Log in, and comment, with a Google account. A WordPress plugin.
 

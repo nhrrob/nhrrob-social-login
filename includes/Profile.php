@@ -35,10 +35,23 @@ class Profile {
 	public function init() {
 		add_action( 'show_user_profile', [ $this, 'section' ] );
 		add_action( 'edit_user_profile', [ $this, 'section' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'assets' ] );
 		add_action( 'admin_post_' . self::UNLINK, [ $this, 'unlink' ] );
 		add_action( 'admin_notices', [ $this, 'notice' ] );
 		add_action( 'profile_update', [ $this, 'password_changed' ], 10, 2 );
 		add_action( 'after_password_reset', [ $this, 'password_reset' ] );
+	}
+
+	/**
+	 * The section's styles, on the profile and user edit screens only.
+	 *
+	 * @param string $hook Hook suffix of the current screen.
+	 * @return void
+	 */
+	public function assets( $hook ) {
+		if ( in_array( $hook, [ 'profile.php', 'user-edit.php' ], true ) ) {
+			Buttons::enqueue_style();
+		}
 	}
 
 	/**
@@ -68,11 +81,11 @@ class Profile {
 			return;
 		}
 
-		echo '<h2>' . esc_html__( 'Sign-in accounts', 'nhrrob-social-login' ) . '</h2><table class="form-table" role="presentation"><tbody>';
+		echo '<h2 id="nhrrob-social-login-accounts">' . esc_html__( 'Sign-in accounts', 'nhrrob-social-login' ) . '</h2><table class="form-table" role="presentation"><tbody>';
 
 		foreach ( $rows as $row ) {
 			// The status and action are escaped above.
-			printf( '<tr><th scope="row">%1$s</th><td>%2$s &nbsp; %3$s</td></tr>', esc_html( $row[0]->label() ), $row[1], $row[2] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			printf( '<tr><th scope="row">%1$s</th><td><div class="nhrrob-social-login-account"><span>%2$s</span>%3$s</div></td></tr>', esc_html( $row[0]->label() ), $row[1], $row[2] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 
 		echo '</tbody></table>';

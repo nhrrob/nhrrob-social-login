@@ -1,16 +1,17 @@
 # NHR Social Login — project notes
 
-Slug `nhrrob-social-login` · display name "NHR Social Login" · settings under **Settings → Social Login**.
+Slug `nhrrob-social-login` · display name "NHR Social Login – AI-Ready Google, Apple & Email Login" · settings under **Settings → Social Login**.
 
-Status: 0.4.0 (seven providers, sign-in links by email, One Tap and the rest of the first roadmap), public repo since 2026-11-24, ready for WordPress.org since 2026-12-04 (`/wporg-ready` and a full review), approved on WordPress.org on 2026-12-12 (#10). `.ai/PRD.md` holds the scope and what was left out on purpose, `docs/DECISIONS.md` why things are the way they are: read both before proposing a feature.
+Status: 0.4.1 (seven providers, sign-in links by email, One Tap and the rest of the first roadmap), public repo since 2026-11-24, ready for WordPress.org since 2026-12-04 (`/wporg-ready` and a full review), approved on WordPress.org on 2026-12-12 and listed there (#10). `.ai/PRD.md` holds the scope and what was left out on purpose, `docs/DECISIONS.md` why things are the way they are: read both before proposing a feature.
 
-**Open work is in GitHub issues**, one per feature: `agent-ready` can be built alone, `robin` waits on Robin. When asked to continue, list the open issues, check the state (`gh`, `git`), and work from #10 (the WordPress.org submission, Robin's) and #11 onwards. Close an issue in the pull request that does it.
+**Open work is in GitHub issues**, one per feature: `agent-ready` can be built alone, `robin` waits on Robin. When asked to continue, list the open issues, check the state (`gh`, `git`), and work through them. An issue closes at its release, not at the merge ("Issues" below).
 
 **This repository is public.** Pricing, competitor research, positioning and plans for paid features stay out of it: its code, docs, issues and pull requests. They are kept privately, never here.
 
 ## Issues
 
 - **Start from an issue labelled `help wanted`.** Robin adds that label after checking an issue: it is wanted and ready to build. An issue without it is still an idea, often one an AI tool suggested, and may change or be closed, so ask on the issue before starting. Every new issue without `help wanted` gets `needs-triage` on its own (`.github/workflows/triage.yml`).
+- **Issues close at release, not at the merge.** Pull requests say `Refs #N`, never `Closes #N`, also in place of the `Closes #` line of the shared template. After the merge, the issue stays open and gets the `merged-to-main` label, plus an "After release" checklist comment when something can only be checked on a live site (a real sign-in, a WP-CLI run). The release closes it ("Releases", step 4).
 - **Reviews:** with the shared `review-pr` skill; this repo's branch, blockers and commands are under "Reviews" below. Robin merges.
 
 ## Rules that are specific to this plugin
@@ -113,8 +114,9 @@ The dev copy is in `~/Sites/nhrrob-dev/wp-content/plugins/`. Without real client
 Releases are made by hand, as in Secure and Post Insights; nothing is tagged on a version change.
 
 1. On a branch: raise `Version` in the header (and the class constant), `Stable tag` and `package.json`'s `version`, and add a `= x.y.z =` section under `== Changelog ==` in `readme.txt`. Merge it into `main`.
-2. Tag `main` and push the tag: `git tag v<version> && git push origin v<version>`. The tag push runs `deploy-on-pushing-a-new-tag.yml`, which sends the version to WordPress.org with the `SVN_USERNAME` and `SVN_PASSWORD` secrets and, in a separate job, makes the GitHub release with that version's changelog from `readme.txt`; don't make one by hand. Until WordPress.org approves the plugin and the secrets are set, the deploy job fails; the tag and the GitHub release still work for the blog.
+2. Tag `main` and push the tag: `git tag v<version> && git push origin v<version>`. The tag push runs `deploy-on-pushing-a-new-tag.yml`, which sends the version to WordPress.org with the `SVN_USERNAME` and `SVN_PASSWORD` secrets and, in a separate job, makes the GitHub release with that version's changelog from `readme.txt`; don't make one by hand.
 3. To change only the readme or the listing's images, push to `trunk`. Bring `trunk` up to `main` after each release.
+4. Close the released issues: `gh issue list --label merged-to-main --state open`. Run each one's "After release" checklist, if it has one, on a live site with the new version. Then close it with "Released in X.Y.Z" and remove the label. An issue whose check fails stays open with a comment saying what failed. The changelog and the Props come from the same list.
 
 The blog (`nhrrob/nazmulrobin_blog`) requires the plugin by these tags with Composer, so a release reaches it in Dependabot's next pull request.
 
@@ -128,7 +130,7 @@ Before a release, check that the Google setup guide the Providers screen links t
 
 A pull request is reviewed with the shared `review-pr` skill from the `nhrrob` Claude Code marketplace (`nhrrob/.github`, turned on in `.claude/settings.json`). Robin merges. What this repo adds:
 
-- **Branch:** pull requests go into `main`. Merging into `main` closes the issue.
+- **Branch:** pull requests go into `main`. The issue stays open until the release ("Issues" above).
 - **Blockers:** sign-in, permissions and capability checks, nonces, REST routes, file actions, deleting data, secrets, and anything that runs on every request.
 - **Commands:** the lint, coding-standards and test commands in this file.
 - **A "no"** is recorded in `.ai/PRD.md` and `docs/DECISIONS.md`.
