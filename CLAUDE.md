@@ -122,7 +122,7 @@ Before a release, check that the Google setup guide the Providers screen links t
 
 ## WordPress.org listing
 
-`.wordpress-org/` holds the icon, banners and screenshots, and `blueprints/blueprint.json` for the listing's Playground preview (it installs the plugin from WordPress.org by its slug, so it works only once the plugin is listed). The icon and banners are made from `docs/wporg/icon.html` and `banner.html` with `node docs/wporg/render.mjs` (Playwright). Screenshots come from the local dev site with sample data, never from production, one of them in dark mode.
+`.wordpress-org/` holds the icon, banners and screenshots, and `blueprints/blueprint.json` for the listing's Playground preview (it installs the plugin from WordPress.org by its slug, so it works only once the plugin is listed). The icon and banners are made from `docs/wporg/icon.html` and `banner.html` with `node docs/wporg/render.mjs` (Playwright). The screenshots are 2560×1440, each framed with a headline, from a throwaway WordPress with only the free plugin (never production, never with a Pro add-on active), one of them in dark mode: `docs/wporg/sample/setup.sh`, then `capture.mjs` and `render.mjs` (usage at the top of each).
 
 ## Reviews
 

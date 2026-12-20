@@ -71,10 +71,15 @@
 	flex: 1 0 100%;
 }
 
+/* Six icons, with their five gaps, fit one row of the login form. */
 .nhrrob-social-login.is-layout-icons .nhrrob-social-login__button:not(:first-child),
 .nhrrob-social-login.is-comment.is-layout-icons .nhrrob-social-login__button {
 	flex: none;
 	padding: 0;
+	width: min(44px, calc((100% - 40px) / 6));
+}
+
+.nhrrob-social-login.is-comment.is-layout-icons .nhrrob-social-login__button {
 	width: 44px;
 }
 
