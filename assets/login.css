@@ -3,47 +3,51 @@
 	margin: 0 0 16px;
 }
 
+.nhrrob-social-login__box {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
 .nhrrob-social-login__lead {
-	display: block;
-	font-size: 0.9em;
-	margin: 0 0 8px;
+	font-size: 15px;
+	font-weight: 600;
 }
 
 .nhrrob-social-login__buttons {
-	align-items: center;
 	display: flex;
-	flex-wrap: wrap;
+	flex-direction: column;
 	gap: 8px;
 }
 
-.nhrrob-social-login__button {
+/* One style for every provider, in the theme's text colour, so it follows a dark theme. The logo carries the brand. */
+.nhrrob-social-login .nhrrob-social-login__button {
 	align-items: center;
-	background: #fff;
-	border: 1px solid #747775;
-	border-radius: 4px;
+	background: transparent;
+	border: 1px solid #8c8f94;
+	border-color: color-mix(in srgb, currentColor 30%, transparent);
+	border-radius: 8px;
 	box-sizing: border-box;
-	color: #1f1f1f;
-	display: inline-flex;
-	font-family: Roboto, Arial, sans-serif;
+	color: inherit;
+	display: flex;
 	font-size: 14px;
 	font-weight: 500;
 	gap: 10px;
 	justify-content: center;
 	line-height: 20px;
-	min-height: 40px;
+	min-height: 44px;
 	padding: 9px 12px;
 	text-decoration: none;
 }
 
-.nhrrob-social-login__button:hover,
-.nhrrob-social-login__button:focus {
-	background: #f8f9fa;
-	color: #1f1f1f;
+.nhrrob-social-login .nhrrob-social-login__button:hover,
+.nhrrob-social-login .nhrrob-social-login__button:focus {
+	background: rgba(127, 127, 127, 0.12);
 }
 
-.nhrrob-social-login__button:focus-visible,
+.nhrrob-social-login .nhrrob-social-login__button:focus-visible,
 .nhrrob-social-login__email:focus-visible {
-	outline: 2px solid #0b57d0;
+	outline: 2px solid currentColor;
 	outline-offset: 2px;
 }
 
@@ -51,79 +55,99 @@
 	flex: none;
 }
 
-/* Each provider's own colours, from its brand guidelines. */
-.nhrrob-social-login__button.is-microsoft {
-	border-color: #8c8c8c;
-	color: #5e5e5e;
-}
-
-.nhrrob-social-login__button.is-apple,
-.nhrrob-social-login__button.is-x {
-	background: #000;
-	border-color: #000;
-	color: #fff;
-}
-
-.nhrrob-social-login__button.is-github {
-	background: #24292f;
-	border-color: #24292f;
-	color: #fff;
-}
-
-.nhrrob-social-login__button.is-facebook {
-	background: #1877f2;
-	border-color: #1877f2;
-	color: #fff;
-}
-
-.nhrrob-social-login__button.is-linkedin {
-	background: #0a66c2;
-	border-color: #0a66c2;
-	color: #fff;
-}
-
-.nhrrob-social-login__button.is-apple:hover,
-.nhrrob-social-login__button.is-x:hover,
-.nhrrob-social-login__button.is-github:hover,
-.nhrrob-social-login__button.is-facebook:hover,
-.nhrrob-social-login__button.is-linkedin:hover,
-.nhrrob-social-login__button.is-apple:focus,
-.nhrrob-social-login__button.is-x:focus,
-.nhrrob-social-login__button.is-github:focus,
-.nhrrob-social-login__button.is-facebook:focus,
-.nhrrob-social-login__button.is-linkedin:focus {
-	color: #fff;
-	filter: brightness(1.12);
-}
-
 .nhrrob-social-login__email {
 	font-size: 13px;
-}
-
-/* On the login page they stack, the width of the form. */
-.login .nhrrob-social-login__buttons {
-	align-items: stretch;
-	flex-direction: column;
-}
-
-.login .nhrrob-social-login__button {
-	width: 100%;
-}
-
-.login .nhrrob-social-login__email {
 	text-align: center;
 }
 
-/* An add-on's markup after the buttons (nhrrob_social_login_button_extra) goes on its own line. */
-.nhrrob-social-login > label {
-	align-items: center;
-	display: flex;
-	font-size: 13px;
-	gap: 6px;
-	margin: 10px 0 0;
+/* Icon row: the first provider wide, the rest as icons that keep their name for screen readers. */
+.is-layout-icons .nhrrob-social-login__buttons {
+	flex-flow: row wrap;
+	justify-content: center;
 }
 
-/* "or" under the buttons, once a script has moved them to the top of the login form. */
+.is-layout-icons .nhrrob-social-login__button:first-child,
+.is-layout-icons .nhrrob-social-login__email {
+	flex: 1 0 100%;
+}
+
+.nhrrob-social-login.is-layout-icons .nhrrob-social-login__button:not(:first-child),
+.nhrrob-social-login.is-comment.is-layout-icons .nhrrob-social-login__button {
+	flex: none;
+	padding: 0;
+	width: 44px;
+}
+
+.is-layout-icons .nhrrob-social-login__button:not(:first-child) span,
+.is-comment.is-layout-icons .nhrrob-social-login__button span {
+	clip: rect(0, 0, 0, 0);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* In the block, the shortcode and WooCommerce's forms, not the width of the whole page. */
+.nhrrob-social-login.is-button,
+.nhrrob-social-login.is-woocommerce {
+	max-width: 400px;
+}
+
+/* The login form is white whatever the site's theme. */
+.login .nhrrob-social-login .nhrrob-social-login__button {
+	background: #fff;
+	border-color: #c3c4c7;
+	color: #1d2327;
+}
+
+.login .nhrrob-social-login .nhrrob-social-login__button:hover,
+.login .nhrrob-social-login .nhrrob-social-login__button:focus {
+	background: #f6f7f7;
+}
+
+/* Above the comment fields: a card, or one bar with the lead and then every provider as an icon. */
+.nhrrob-social-login.is-comment {
+	margin-top: 12px;
+}
+
+.is-comment .nhrrob-social-login__lead {
+	flex: none;
+}
+
+.is-comment .nhrrob-social-login__box:has(.nhrrob-social-login__lead) {
+	border: 1px solid #c3c4c7;
+	border-color: color-mix(in srgb, currentColor 16%, transparent);
+	border-radius: 12px;
+	padding: 18px;
+}
+
+.is-comment.is-layout-icons .nhrrob-social-login__box {
+	align-items: center;
+	flex-flow: row wrap;
+	justify-content: space-between;
+	padding: 12px 14px;
+}
+
+.is-comment.is-layout-icons .nhrrob-social-login__buttons {
+	align-items: center;
+	justify-content: flex-start;
+}
+
+.is-comment.is-layout-icons .nhrrob-social-login__email {
+	flex: none;
+}
+
+/* An add-on's markup after the buttons (nhrrob_social_login_button_extra) goes on its own line. */
+.nhrrob-social-login__box > label {
+	align-items: center;
+	display: flex;
+	flex-basis: 100%;
+	font-size: 13px;
+	gap: 6px;
+}
+
+/* "or" before the form's own fields: on the comment form, and on the login form once a script has moved the buttons to the top. */
 .nhrrob-social-login__or {
 	display: none;
 }
@@ -132,25 +156,25 @@
 	margin-bottom: 20px;
 }
 
-.nhrrob-social-login.is-top .nhrrob-social-login__or {
+.nhrrob-social-login.is-top .nhrrob-social-login__or,
+.nhrrob-social-login.is-comment .nhrrob-social-login__or {
 	align-items: center;
-	color: #646970;
 	display: flex;
 	font-size: 13px;
 	gap: 12px;
 	margin: 16px 0 0;
 }
 
-.nhrrob-social-login.is-top .nhrrob-social-login__or::before,
-.nhrrob-social-login.is-top .nhrrob-social-login__or::after {
-	border-top: 1px solid #dcdcde;
-	content: "";
-	flex: 1;
+.nhrrob-social-login.is-top .nhrrob-social-login__or {
+	color: #646970;
 }
 
-/* Above the comment fields, apart from the form's heading. */
-.comment-form .nhrrob-social-login {
-	margin-top: 12px;
+.nhrrob-social-login__or::before,
+.nhrrob-social-login__or::after {
+	border-top: 1px solid currentColor;
+	content: "";
+	flex: 1;
+	opacity: 0.25;
 }
 
 /* The verified mark after a comment author's name, in the theme's colours. */

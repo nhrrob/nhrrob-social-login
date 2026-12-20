@@ -4,7 +4,7 @@ Tags: social login, google login, login, comments, magic link
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.6
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,7 @@ NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Face
 - **The provider's picture as the avatar**, off until you switch it on.
 - **A verified mark** on comments from users who signed in with a provider.
 - **An email to you** about each new account.
+- **Button layout**: full-width buttons, a row of icons, or Automatic, which picks by how many providers are on.
 - **Anywhere**: the "Social login buttons" block and the `[nhrrob_social_login]` shortcode, with `label` and `redirect`.
 - **WooCommerce**: the buttons on My account and at checkout; new accounts get the Customer role.
 - **Settings → Social Login**: a screen in light and dark for all of it.
@@ -94,6 +95,11 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 6. "Sign-in accounts" on the profile screen: link and unlink.
 
 == Changelog ==
+
+= 0.4.0 - 20/12/2026 =
+* Added: Button layout, under Extras: full-width buttons, a row of icons, or Automatic, which picks by how many providers are on
+* Changed: Every sign-in button now has the same calm style, with the provider's logo in its own colours
+* Improved: On the comment form, the buttons follow your theme's text colour, so they also suit dark themes
 
 = 0.3.6 =
 * GitHub's card shows how to get the client ID and secret in four short steps.

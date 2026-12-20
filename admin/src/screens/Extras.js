@@ -1,5 +1,5 @@
 /**
- * Extras: One Tap, sign-in links by email, avatars, the verified mark on
+ * Extras: how the buttons look, One Tap, sign-in links by email, avatars, the verified mark on
  * comments and the email about new accounts; and where else the buttons go.
  */
 import { useState } from '@wordpress/element';
@@ -9,6 +9,7 @@ import {
 	Button,
 	Note,
 	Panel,
+	Pill,
 	ScreenHeader,
 	Segmented,
 	Switch,
@@ -17,6 +18,7 @@ import { useSave } from './save';
 
 const P = 'nhrrob-social-login-';
 const NAMES = [
+	'button_layout',
 	'one_tap',
 	'magic_link',
 	'use_avatar',
@@ -30,6 +32,78 @@ function pick( settings ) {
 		out[ n ] = settings[ n ];
 	} );
 	return out;
+}
+
+// Each layout's drawing: how many wide buttons, and whether a row of icons follows.
+const LAYOUTS = [
+	{
+		value: 'automatic',
+		bars: 2,
+		icons: true,
+		label: __( 'Automatic', 'nhrrob-social-login' ),
+		text: __(
+			'Stacked up to 4 providers. From 5, Icon row, to save space.',
+			'nhrrob-social-login'
+		),
+	},
+	{
+		value: 'stacked',
+		bars: 4,
+		label: __( 'Stacked', 'nhrrob-social-login' ),
+		text: __(
+			'A full-width button for each provider.',
+			'nhrrob-social-login'
+		),
+	},
+	{
+		value: 'icons',
+		bars: 1,
+		icons: true,
+		label: __( 'Icon row', 'nhrrob-social-login' ),
+		text: __(
+			'The first provider wide, the rest as icons. On the comment form, all as icons.',
+			'nhrrob-social-login'
+		),
+	},
+];
+
+function LayoutOption( { option, checked, onChange } ) {
+	return (
+		<label
+			htmlFor={ P + 'layout-' + option.value }
+			className={ P + 'layout' + ( checked ? ' is-on' : '' ) }
+		>
+			<span className={ P + 'layout__preview' } aria-hidden="true">
+				{ Array.from( { length: option.bars }, ( _, i ) => (
+					<i key={ i } />
+				) ) }
+				{ option.icons && (
+					<span>
+						<i />
+						<i />
+						<i />
+						<i />
+					</span>
+				) }
+			</span>
+			<span className={ P + 'layout__name' }>
+				<input
+					type="radio"
+					id={ P + 'layout-' + option.value }
+					name={ P + 'layout' }
+					checked={ checked }
+					onChange={ () => onChange( option.value ) }
+				/>
+				{ option.label }
+				{ option.value === 'automatic' && (
+					<Pill tone="info">
+						{ __( 'Default', 'nhrrob-social-login' ) }
+					</Pill>
+				) }
+			</span>
+			<span className={ P + 'muted' }>{ option.text }</span>
+		</label>
+	);
 }
 
 function Toggle( { checked, onChange, title, text } ) {
@@ -55,10 +129,40 @@ export default function Extras( { data, setData } ) {
 			<ScreenHeader
 				title={ __( 'Extras', 'nhrrob-social-login' ) }
 				lede={ __(
-					'Optional ways in, and small touches. Each one is off until you switch it on.',
+					'How the buttons look, optional ways in, and small touches.',
 					'nhrrob-social-login'
 				) }
 			/>
+
+			<Panel title={ __( 'Button layout', 'nhrrob-social-login' ) }>
+				<div className={ P + 'extras' }>
+					<span className={ P + 'muted' }>
+						{ __(
+							'How the sign-in buttons look on the login page, the comment form, the block, the shortcode and WooCommerce.',
+							'nhrrob-social-login'
+						) }
+					</span>
+					<div
+						className={ P + 'layouts' }
+						role="radiogroup"
+						aria-label={ __(
+							'Button layout',
+							'nhrrob-social-login'
+						) }
+					>
+						{ LAYOUTS.map( ( option ) => (
+							<LayoutOption
+								key={ option.value }
+								option={ option }
+								checked={
+									values.button_layout === option.value
+								}
+								onChange={ ( v ) => set( 'button_layout', v ) }
+							/>
+						) ) }
+					</div>
+				</div>
+			</Panel>
 
 			<Panel title={ __( 'Ways in', 'nhrrob-social-login' ) }>
 				<div className={ P + 'extras' }>

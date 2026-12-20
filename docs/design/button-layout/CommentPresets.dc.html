@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comment presets, style only</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Roboto:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; background: #e9ebf0; font-family: Inter, system-ui, sans-serif">
+<sc-for list="{{cells}}" as="v" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 15px; font-weight: 600; color: #14161c">{{v.name}}</div>
+<div style="font-size: 13px; color: #4b5160">{{v.note}}</div>
+</div>
+<div style="flex: 1; background: {{v.t.bg}}; color: {{v.t.text}}; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">Leave a Reply</h3>
+<sc-if value="{{v.classic}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px">Sign in to comment</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{classic}}" as="p" hint-placeholder-count="4">
+<a href="#" style="display: inline-flex; align-items: center; gap: 10px; min-height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.color}}; font-family: Roboto, Arial, sans-serif; font-size: 14px; font-weight: 500; text-decoration: none">
+<svg width="18" height="18" viewBox="{{p.vb}}" aria-hidden="true"><sc-for list="{{p.paths}}" as="d"><path d="{{d.d}}" fill="{{d.fill}}"></path></sc-for></svg>Continue with {{p.name}}</a>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{v.slim}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid {{v.t.line}}; border-radius: 12px; padding: 12px 14px">
+<span style="font-size: 14px; font-weight: 600">Sign in to comment</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{v.list}}" as="p" hint-placeholder-count="4">
+<a href="#" aria-label="Continue with {{p.name}}" title="Continue with {{p.name}}" style="width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid {{v.t.btnLine}}; background: {{v.t.btn}}; color: {{v.t.text}}">
+<svg width="18" height="18" viewBox="{{p.vb}}" aria-hidden="true"><sc-for list="{{p.paths}}" as="d"><path d="{{d.d}}" fill="{{d.fill}}"></path></sc-for></svg></a>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{v.card}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; border: 1px solid {{v.t.line}}; border-radius: 14px; padding: 18px; background: {{v.t.card}}">
+<span style="font-size: 15px; font-weight: 600">Sign in to comment</span>
+<sc-for list="{{v.list}}" as="p" hint-placeholder-count="4">
+<a href="#" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 44px; border-radius: 10px; border: 1px solid {{v.t.btnLine}}; background: {{v.t.btn}}; color: {{v.t.text}}; font-size: 14px; font-weight: 500; text-decoration: none">
+<svg width="18" height="18" viewBox="{{p.vb}}" aria-hidden="true"><sc-for list="{{p.paths}}" as="d"><path d="{{d.d}}" fill="{{d.fill}}"></path></sc-for></svg>Continue with {{p.name}}</a>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{v.or}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: {{v.t.muted}}"><div style="flex: 1; height: 1px; background: {{v.t.line}}"></div>or<div style="flex: 1; height: 1px; background: {{v.t.line}}"></div></div>
+</sc-if>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Comment *<textarea rows="3" style="box-sizing: border-box; border: 1px solid {{v.t.field}}; border-radius: 4px; background: {{v.t.input}}; color: {{v.t.text}}; font: inherit; padding: 8px"></textarea></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Name *<input type="text" style="height: 40px; box-sizing: border-box; border: 1px solid {{v.t.field}}; border-radius: 4px; background: {{v.t.input}}; color: {{v.t.text}}; font: inherit; padding: 0 8px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Email *<input type="email" style="height: 40px; box-sizing: border-box; border: 1px solid {{v.t.field}}; border-radius: 4px; background: {{v.t.input}}; color: {{v.t.text}}; font: inherit; padding: 0 8px"></label>
+</div>
+<button type="button" style="align-self: flex-start; height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: {{v.t.text}}; color: {{v.t.bg}}; font: inherit; font-size: 14px; font-weight: 500">Post Comment</button>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const G = { name: 'Google', vb: '0 0 48 48', paths: [
+      { d: 'M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z', fill: '#EA4335' },
+      { d: 'M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z', fill: '#4285F4' },
+      { d: 'M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z', fill: '#FBBC05' },
+      { d: 'M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z', fill: '#34A853' } ] };
+    const A = { name: 'Apple', vb: '0 0 24 24', paths: [ { d: 'M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z', fill: 'currentColor' } ] };
+    const H = { name: 'GitHub', vb: '0 0 16 16', paths: [ { d: 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z', fill: 'currentColor' } ] };
+    const M = { name: 'Microsoft', vb: '0 0 21 21', paths: [ { d: 'M0 0h10v10H0z', fill: '#F25022' }, { d: 'M11 0h10v10H11z', fill: '#7FBA00' }, { d: 'M0 11h10v10H0z', fill: '#00A4EF' }, { d: 'M11 11h10v10H11z', fill: '#FFB900' } ] };
+    const light = { bg: '#ffffff', text: '#1a1b1f', muted: '#5b6170', line: '#e2e4e9', card: '#fafbfc', btn: '#ffffff', btnLine: '#cfd2d9', field: '#8c8f94', input: '#ffffff' };
+    const dark = { bg: '#16181d', text: '#e6e7ea', muted: '#a3a7b0', line: '#2e323b', card: '#1b1e24', btn: 'transparent', btnLine: '#454a55', field: '#4a4f5a', input: '#1e2127' };
+    const F = { name: 'Facebook', vb: '0 0 24 24', paths: [ { d: 'M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07', fill: '#1877F2' } ] };
+    const X = { name: 'X', vb: '0 0 24 24', paths: [ { d: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z', fill: 'currentColor' } ] };
+    const L = { name: 'LinkedIn', vb: '0 0 24 24', paths: [ { d: 'M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z', fill: '#0A66C2' } ] };
+    const four = [ G, A, H, M ], six = [ G, A, H, M, F, L ];
+    const v = (name, note, t, kind, list) => ({ name, note, t, list, classic: false, slim: kind === 'slim', card: kind === 'card', or: true });
+    return {
+      cells: [
+        v('Stacked · light', 'A soft card with full-width buttons.', light, 'card', four),
+        v('Icon row · light', 'One bar: the lead, then the icons.', light, 'slim', four),
+        v('Automatic · light (default)', 'Stacked up to 4 providers; from 5 it switches to Icon row. Shown with 6.', light, 'slim', six),
+        v('Stacked · dark theme', 'Buttons take the theme’s text colour, so they follow dark mode.', dark, 'card', four),
+        v('Icon row · dark theme', 'Same bar, on the theme’s dark colours.', dark, 'slim', four),
+        v('Automatic · dark theme', 'With 6 providers, as Icon row.', dark, 'slim', six)
+      ],
+      classic: [
+        { ...G, bg: '#ffffff', border: '#747775', color: '#1f1f1f' },
+        { ...A, bg: '#000000', border: '#000000', color: '#ffffff' },
+        { ...H, bg: '#24292f', border: '#24292f', color: '#ffffff' },
+        { ...M, bg: '#ffffff', border: '#8c8c8c', color: '#5e5e5e' }
+      ],
+      neutral: [ G, A, H, M ]
+    };
+  }
+}
+</script>
+</body>
+</html>
