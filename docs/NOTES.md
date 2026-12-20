@@ -2,6 +2,14 @@
 
 What was done and what is left open, one section per day, newest first.
 
+## 2026-12-20
+
+- Google's card has five folded steps and links to our guide for the client ID and secret, `nazmulrobin.com/products/social-login/docs/google/` (source: `nhrrob/nazmulrobin_products`). The page has to be live before the release that links to it. A guided setup (steps, JSON file) was tried first and dropped (DECISIONS, 2026-12-20).
+
+## 2026-12-16
+
+- New issues without `help wanted` get `needs-triage` on their own (`.github/workflows/triage.yml`); contributors start from `help wanted` issues (DECISIONS, 2026-12-16).
+
 ## 2026-12-12
 
 - New listing banner (#39): option D of the five drawn in `docs/design/banner-options/` (light background, real provider buttons with their logos, the rest as round icons, a sign-in link by email). Its source is now `docs/wporg/banner.html`; both sizes re-rendered. The old one had text-only buttons in three clashing styles.

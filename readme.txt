@@ -4,7 +4,7 @@ Tags: social login, google login, login, comments, magic link
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.4
+Stable tag: 0.3.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,7 @@ On WordPress 6.9 and later the plugin registers one read-only ability, `nhrrob-s
 
 1. Install and activate the plugin from Plugins → Add New, or upload the zip under Plugins → Add New → Upload Plugin.
 2. Go to **Settings → Social Login → Providers** and switch on a provider. Its card shows the redirect URI and links to the provider's console.
-3. At the provider, create an app or OAuth client and add that redirect URI. For Google: APIs & Services → Credentials, an OAuth client ID of type "Web application", with `https://your-site/wp-admin/admin-post.php?action=nhrrob_social_login`. The other providers use `https://your-site/nhrrob-social-login/callback/<provider>/`.
+3. At the provider, create an app or OAuth client and add that redirect URI. For Google: APIs & Services → Credentials, an OAuth client ID of type "Web application", with `https://your-site/wp-admin/admin-post.php?action=nhrrob_social_login` ([step by step, in easy words](https://nazmulrobin.com/products/social-login/docs/google/)). The other providers use `https://your-site/nhrrob-social-login/callback/<provider>/`.
 4. Add its credentials to `wp-config.php`, for example:
    `define( 'NHRROB_SOCIAL_LOGIN_GOOGLE_CLIENT_ID', '...' );`
    `define( 'NHRROB_SOCIAL_LOGIN_GOOGLE_CLIENT_SECRET', '...' );`
@@ -94,6 +94,10 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 6. "Sign-in accounts" on the profile screen: link and unlink.
 
 == Changelog ==
+
+= 0.3.5 =
+* Google's card shows how to get the client ID and secret in five short steps, with a link to a full guide in easy words.
+* Tested up to WordPress 7.2.
 
 = 0.3.4 =
 * First release on WordPress.org.
