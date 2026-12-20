@@ -31,6 +31,11 @@ class Settings {
 	const ONE_TAP = [ 'off', 'posts', 'site' ];
 
 	/**
+	 * How the buttons look, everywhere: see Buttons::layout().
+	 */
+	const BUTTON_LAYOUTS = [ 'automatic', 'stacked', 'icons' ];
+
+	/**
 	 * Settings that are not a provider's, with their defaults.
 	 *
 	 * @return array
@@ -47,6 +52,7 @@ class Settings {
 			'notify_admin'    => false,
 			'magic_link'      => false,
 			'verified_mark'   => false,
+			'button_layout'   => 'automatic',
 		];
 	}
 
@@ -94,6 +100,7 @@ class Settings {
 		$defaults = self::defaults();
 		$role     = isset( $input['new_user_role'] ) ? sanitize_key( (string) $input['new_user_role'] ) : '';
 		$one_tap  = isset( $input['one_tap'] ) ? sanitize_key( (string) $input['one_tap'] ) : '';
+		$layout   = isset( $input['button_layout'] ) ? sanitize_key( (string) $input['button_layout'] ) : '';
 
 		$clean['create_accounts'] = ! empty( $input['create_accounts'] );
 		$clean['new_user_role']   = '' !== $role ? $role : $defaults['new_user_role'];
@@ -105,6 +112,7 @@ class Settings {
 		$clean['notify_admin']    = ! empty( $input['notify_admin'] );
 		$clean['magic_link']      = ! empty( $input['magic_link'] );
 		$clean['verified_mark']   = ! empty( $input['verified_mark'] );
+		$clean['button_layout']   = in_array( $layout, self::BUTTON_LAYOUTS, true ) ? $layout : $defaults['button_layout'];
 
 		return $clean;
 	}

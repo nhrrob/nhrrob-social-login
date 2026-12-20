@@ -2,7 +2,7 @@
 
 Slug `nhrrob-social-login` · display name "NHR Social Login" · settings under **Settings → Social Login**.
 
-Status: 0.3.6 (seven providers, sign-in links by email, One Tap and the rest of the first roadmap), public repo since 2026-11-24, ready for WordPress.org since 2026-12-04 (`/wporg-ready` and a full review), approved on WordPress.org on 2026-12-12 (#10). `.ai/PRD.md` holds the scope and what was left out on purpose, `docs/DECISIONS.md` why things are the way they are: read both before proposing a feature.
+Status: 0.4.0 (seven providers, sign-in links by email, One Tap and the rest of the first roadmap), public repo since 2026-11-24, ready for WordPress.org since 2026-12-04 (`/wporg-ready` and a full review), approved on WordPress.org on 2026-12-12 (#10). `.ai/PRD.md` holds the scope and what was left out on purpose, `docs/DECISIONS.md` why things are the way they are: read both before proposing a feature.
 
 **Open work is in GitHub issues**, one per feature: `agent-ready` can be built alone, `robin` waits on Robin. When asked to continue, list the open issues, check the state (`gh`, `git`), and work from #10 (the WordPress.org submission, Robin's) and #11 onwards. Close an issue in the pull request that does it.
 
@@ -36,7 +36,7 @@ includes/
   Login.php         admin-post.php?action=nhrrob_social_login: start every sign-in, finish Google's; log_in(), destination(), errors
   Callback.php      /nhrrob-social-login/callback/<provider>/ (a rewrite rule), where the other providers answer
   Accounts.php      user_for(): linked user, else by email, else a new account; domains, roles
-  Buttons.php       the buttons on the login and comment forms; render() for everything else
+  Buttons.php       the buttons on the login and comment forms; render() for everything else; layout(): stacked or icons
   Profile.php       "Sign-in accounts" on the profile screen: link, unlink
   Avatar.php        the provider's picture as the avatar, when switched on (off by default)
   Shortcode.php     [nhrrob_social_login] and the nhrrob-social-login/buttons block (server-rendered)
@@ -77,7 +77,7 @@ These stay as they are once an add-on uses them.
 
 | Where | Holds |
 |---|---|
-| option `nhrrob_social_login_settings` | per provider `<id>_enabled` and its fields (`<id>_client_id`, `<id>_client_secret`; Apple `apple_team_id`, `apple_key_id`, `apple_private_key`) when not in wp-config.php; `create_accounts`, `new_user_role`, `login_redirect`, `signup_redirect`, `allowed_domains`, `use_avatar`, `one_tap`, `notify_admin`, `magic_link`, `verified_mark` |
+| option `nhrrob_social_login_settings` | per provider `<id>_enabled` and its fields (`<id>_client_id`, `<id>_client_secret`; Apple `apple_team_id`, `apple_key_id`, `apple_private_key`) when not in wp-config.php; `create_accounts`, `new_user_role`, `login_redirect`, `signup_redirect`, `allowed_domains`, `use_avatar`, `one_tap`, `notify_admin`, `magic_link`, `verified_mark`, `button_layout` |
 | user meta `nhrrob_social_login_<provider>_sub` | the linked account's ID at that provider (Google: `nhrrob_social_login_google_sub`, as before) |
 | user meta `nhrrob_social_login_picture` | the provider's picture address (`_gravatar`, from before 0.3.3, is only deleted on uninstall) |
 | user meta `nhrrob_social_login_no_password` | set on accounts the plugin made, until they set a password: unlinking the last account is refused |
@@ -122,7 +122,7 @@ Before a release, check that the Google setup guide the Providers screen links t
 
 ## WordPress.org listing
 
-`.wordpress-org/` holds the icon, banners and screenshots, and `blueprints/blueprint.json` for the listing's Playground preview (it installs the plugin from WordPress.org by its slug, so it works only once the plugin is listed). The icon and banners are made from `docs/wporg/icon.html` and `banner.html` with `node docs/wporg/render.mjs` (Playwright). Screenshots come from the local dev site with sample data, never from production, one of them in dark mode.
+`.wordpress-org/` holds the icon, banners and screenshots, and `blueprints/blueprint.json` for the listing's Playground preview (it installs the plugin from WordPress.org by its slug, so it works only once the plugin is listed). The icon and banners are made from `docs/wporg/icon.html` and `banner.html` with `node docs/wporg/render.mjs` (Playwright). The screenshots are 2560×1440, each framed with a headline, from a throwaway WordPress with only the free plugin (never production, never with a Pro add-on active), one of them in dark mode: `docs/wporg/sample/setup.sh`, then `capture.mjs` and `render.mjs` (usage at the top of each).
 
 ## Reviews
 

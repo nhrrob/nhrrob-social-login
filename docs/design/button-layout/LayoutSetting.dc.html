@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button layout setting</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; background: #e9ebf0; font-family: Inter, system-ui, sans-serif">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4b5160">{{t.name}}</div>
+<div style="background: {{t.bg}}; color: {{t.text}}; border-radius: 16px; padding: 28px">
+<div style="background: {{t.surface}}; border: 1px solid {{t.border}}; border-radius: 16px; box-shadow: {{t.shadow}}; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 16px; font-weight: 600">Button layout</div>
+<div style="font-size: 13px; color: {{t.muted}}">How the sign-in buttons look on the login page, the comment form, the block, the shortcode and WooCommerce.</div>
+</div>
+<div role="radiogroup" aria-label="Button layout" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{t.options}}" as="o" hint-placeholder-count="3">
+<label style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; border: 2px solid {{o.ring}}; background: {{t.field}}; cursor: pointer">
+<div style="height: 78px; border-radius: 8px; background: {{t.surface}}; border: 1px solid {{t.border}}; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 0 14px">
+<sc-for list="{{o.bars}}" as="b"><div style="height: 10px; border-radius: 3px; background: {{t.bar}}"></div></sc-for>
+<sc-if value="{{o.tiles}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 5px; justify-content: center"><div style="width: 14px; height: 14px; border-radius: 3px; background: {{t.bar}}"></div><div style="width: 14px; height: 14px; border-radius: 3px; background: {{t.bar}}"></div><div style="width: 14px; height: 14px; border-radius: 3px; background: {{t.bar}}"></div><div style="width: 14px; height: 14px; border-radius: 3px; background: {{t.bar}}"></div></div></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<input type="radio" name="layout-{{t.id}}" defaultChecked="{{o.on}}" style="margin: 0; accent-color: {{t.accent}}">
+<span style="font-size: 14px; font-weight: 600">{{o.name}}</span>
+<sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: {{t.accent}}; background: {{t.soft}}; padding: 2px 8px; border-radius: 999px">Default</span></sc-if>
+</div>
+<div style="font-size: 12px; line-height: 1.45; color: {{t.muted}}">{{o.desc}}</div>
+</label>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const options = [
+        { name: 'Automatic', on: true, bars: [ 1, 1 ], tiles: true, desc: 'Stacked up to 4 providers. From 5, Icon row, to save space.' },
+        { name: 'Stacked', on: false, bars: [ 1, 1, 1, 1 ], tiles: false, desc: 'A full-width button for each provider.' },
+        { name: 'Icon row', on: false, bars: [ 1 ], tiles: true, desc: 'The first provider wide, the rest as icons.' }
+    ];
+    const themes = [
+        { id: 'l', name: 'Light', bg: '#f5f6fb', surface: '#ffffff', field: '#f8f9fd', border: '#e8eaf2', text: '#14161c', muted: '#5b6170', bar: '#d9dce6', accent: '#4f46e5', soft: '#eef0ff', shadow: '0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.05)' },
+        { id: 'd', name: 'Dark (today’s admin colours)', bg: '#0b0c0f', surface: '#131419', field: '#0f1014', border: '#22242c', text: '#eceef3', muted: '#9095a3', bar: '#2e313b', accent: '#aab2ff', soft: '#1d2036', shadow: 'none' }
+    ];
+    return { themes: themes.map((t) => ({ ...t, options: options.map((o) => ({ ...o, ring: o.on ? t.accent : t.border })) })) };
+  }
+}
+</script>
+</body>
+</html>
