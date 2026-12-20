@@ -96,7 +96,7 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 
 == Changelog ==
 
-= 0.4.0 - 20/12/2026 =
+= 0.4.0 - 21/12/2026 =
 * Added: Button layout, under Extras: full-width buttons, a row of icons, or Automatic, which picks by how many providers are on
 * Changed: Every sign-in button now has the same calm style, with the provider's logo in its own colours
 * Improved: On the comment form, the buttons follow your theme's text colour, so they also suit dark themes
