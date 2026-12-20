@@ -56,11 +56,11 @@ await tidy( visitor );
 await top( '.wp-block-comment-template, .comment-list', 24 );
 await visitor.screenshot( { path: path.join( out, '2.png' ), clip: PAGE } );
 
-async function save( name ) {
+async function save( name, clip = ADMIN ) {
 	await admin.mouse.move( 1436, 700 );
 	await admin.evaluate( () => document.activeElement.blur() );
 	await admin.waitForTimeout( 500 ); // Hover and theme transitions.
-	await admin.screenshot( { path: path.join( out, name ), clip: ADMIN } );
+	await admin.screenshot( { path: path.join( out, name ), clip } );
 }
 const nav = ( name ) =>
 	admin.locator( `${ P }app nav, ${ P }app aside` ).first().getByText( name, { exact: true } ).click();
@@ -87,6 +87,6 @@ await tidy( admin );
 await admin.getByRole( 'heading', { name: 'Sign-in accounts' } ).evaluate( ( el ) =>
 	window.scrollTo( 0, el.getBoundingClientRect().top + window.scrollY - 34 )
 );
-await save( '6.png' );
+await save( '6.png', { ...ADMIN, y: 42 } ); // Below the section above ours.
 
 await browser.close();
