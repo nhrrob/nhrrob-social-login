@@ -1254,3 +1254,67 @@ html:has(.#{$p}-app[data-theme='dark']) #wpfooter {
 .#{$p}-select {
 	max-width: 320px;
 }
+
+/* ---- Button layout: one card per choice ---- */
+.#{$p}-layouts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
+}
+
+.#{$p}-layout {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 14px;
+	border: 2px solid var(--sl-border);
+	border-radius: var(--sl-rs);
+	background: var(--sl-field);
+	font-size: 12px;
+	cursor: pointer;
+
+	&.is-on {
+		border-color: var(--sl-accent);
+	}
+
+	&__preview {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 5px;
+		height: 78px;
+		padding: 0 14px;
+		border: 1px solid var(--sl-border);
+		border-radius: 8px;
+		background: var(--sl-surface);
+
+		i {
+			height: 10px;
+			border-radius: 3px;
+			background: var(--sl-border-strong);
+		}
+
+		span {
+			display: flex;
+			justify-content: center;
+			gap: 5px;
+		}
+
+		span i {
+			width: 14px;
+			height: 14px;
+		}
+	}
+
+	&__name {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 14px;
+		font-weight: 600;
+
+		input {
+			margin: 0;
+		}
+	}
+}

@@ -88,7 +88,8 @@ class Buttons {
 			return '';
 		}
 
-		$html = '';
+		$html   = '';
+		$layout = self::layout( count( $providers ) );
 
 		foreach ( $providers as $id => $provider ) {
 			if ( '' !== $label ) {
@@ -102,11 +103,12 @@ class Buttons {
 			}
 
 			$html .= sprintf(
-				'<a class="nhrrob-social-login__button is-%1$s" href="%2$s">%3$s<span>%4$s</span></a>',
+				'<a class="nhrrob-social-login__button is-%1$s" href="%2$s"%5$s>%3$s<span>%4$s</span></a>',
 				esc_attr( $id ),
 				esc_url( Login::start_url( $id, $redirect_to, $source ) ),
 				$provider->icon(),
-				esc_html( $text )
+				esc_html( $text ),
+				'icons' === $layout ? ' title="' . esc_attr( $text ) . '"' : ''
 			);
 		}
 
@@ -130,13 +132,31 @@ class Buttons {
 		$lead = 'comment' === $source && count( $providers ) > 1 ? '<span class="nhrrob-social-login__lead">' . esc_html__( 'Sign in to comment', 'nhrrob-social-login' ) . '</span>' : '';
 
 		return sprintf(
-			'<div class="nhrrob-social-login is-%1$s">%2$s<span class="nhrrob-social-login__buttons">%3$s</span>%5$s<span class="nhrrob-social-login__or">%4$s</span></div>',
+			'<div class="nhrrob-social-login is-%1$s is-layout-%6$s"><div class="nhrrob-social-login__box">%2$s<span class="nhrrob-social-login__buttons">%3$s</span>%5$s</div><span class="nhrrob-social-login__or">%4$s</span></div>',
 			esc_attr( $source ),
 			$lead,
 			$html,
 			esc_html__( 'or', 'nhrrob-social-login' ),
-			$extra
+			$extra,
+			esc_attr( $layout )
 		);
+	}
+
+	/**
+	 * The layout to show: stacked or icons. Automatic is stacked up to four
+	 * providers; a single button is never an icon.
+	 *
+	 * @param int $count Providers shown.
+	 * @return string
+	 */
+	private static function layout( $count ) {
+		$layout = Settings::value( 'button_layout' );
+
+		if ( 'automatic' === $layout ) {
+			return $count > 4 ? 'icons' : 'stacked';
+		}
+
+		return $count > 1 ? $layout : 'stacked';
 	}
 
 	/**

@@ -4,6 +4,10 @@ What was done and what is left open, one section per day, newest first.
 
 ## 2026-12-20
 
+- 0.4.0: one Button layout setting (Extras) for every place the buttons show: Automatic (stacked up to 4 providers, Icon row from 5), Stacked, Icon row. Mockups in `docs/design/button-layout/`. Checked on the dev site with 1, 4, 6 and 7 providers: login page, comment form (light, dark, phone width), shortcode, block, and saving the setting. WooCommerce's forms use the same markup but were not opened.
+- All six listing screenshots retaken on a throwaway site with only the free plugin, 2560×1440 in the frame Issue Reporter uses, with the same scripts (`docs/wporg/`). The banner already shows the new style, so it stays.
+- With seven providers the sixth icon dropped to a second row on the login form; the icons now shrink a little to fit.
+- Seen, not changed: Linked users on the Providers screen counts a user once per linked provider (`Accounts::linked_count()`).
 - 0.3.6: GitHub's card has four folded steps. Both sets were read against the real screens: GitHub's form says "Redirect URI", although its docs still say "Authorization callback URL". Google's app list and publishing status were checked too.
 - Google's card has five folded steps and links to our guide for the client ID and secret, `nazmulrobin.com/products/social-login/docs/google/` (source: `nhrrob/nazmulrobin_products`). The page has to be live before the release that links to it. A guided setup (steps, JSON file) was tried first and dropped (DECISIONS, 2026-12-20).
 
