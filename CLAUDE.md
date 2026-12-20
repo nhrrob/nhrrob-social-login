@@ -2,7 +2,7 @@
 
 Slug `nhrrob-social-login` · display name "NHR Social Login" · settings under **Settings → Social Login**.
 
-Status: 0.3.5 (seven providers, sign-in links by email, One Tap and the rest of the first roadmap), public repo since 2026-11-24, ready for WordPress.org since 2026-12-04 (`/wporg-ready` and a full review), approved on WordPress.org on 2026-12-12 (#10). `.ai/PRD.md` holds the scope and what was left out on purpose, `docs/DECISIONS.md` why things are the way they are: read both before proposing a feature.
+Status: 0.3.6 (seven providers, sign-in links by email, One Tap and the rest of the first roadmap), public repo since 2026-11-24, ready for WordPress.org since 2026-12-04 (`/wporg-ready` and a full review), approved on WordPress.org on 2026-12-12 (#10). `.ai/PRD.md` holds the scope and what was left out on purpose, `docs/DECISIONS.md` why things are the way they are: read both before proposing a feature.
 
 **Open work is in GitHub issues**, one per feature: `agent-ready` can be built alone, `robin` waits on Robin. When asked to continue, list the open issues, check the state (`gh`, `git`), and work from #10 (the WordPress.org submission, Robin's) and #11 onwards. Close an issue in the pull request that does it.
 
@@ -118,7 +118,7 @@ Releases are made by hand, as in Secure and Post Insights; nothing is tagged on 
 
 The blog (`nhrrob/nazmulrobin_blog`) requires the plugin by these tags with Composer, so a release reaches it in Dependabot's next pull request.
 
-Before a release, check that the Google setup guide the Providers screen links to (`nazmulrobin.com/products/social-login/docs/google/`) is live and, like the five steps in `GoogleSteps` (`Providers.js`), still matches Google's screens.
+Before a release, check that the Google setup guide the Providers screen links to (`nazmulrobin.com/products/social-login/docs/google/`) is live and, like the five steps in `GoogleSteps` (`Providers.js`), still matches Google's screens. Check the four in `GitHubSteps` against GitHub's form too.
 
 ## WordPress.org listing
 

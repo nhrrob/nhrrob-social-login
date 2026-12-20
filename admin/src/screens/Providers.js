@@ -137,7 +137,7 @@ function GoogleSteps() {
 				</li>
 				<li>
 					{ __(
-						'Create an OAuth client with the type Web application.',
+						'Press Create credentials, choose OAuth client ID, and then the type Web application.',
 						'nhrrob-social-login'
 					) }
 				</li>
@@ -149,7 +149,7 @@ function GoogleSteps() {
 				</li>
 				<li>
 					{ __(
-						'Copy the client ID and secret here and save. Then publish the app at Google, so everyone can sign in.',
+						'Copy the client ID and secret here and save. Then press Publish app on Google’s Audience page, so everyone can sign in.',
 						'nhrrob-social-login'
 					) }
 				</li>
@@ -157,6 +157,45 @@ function GoogleSteps() {
 			<External href="https://nazmulrobin.com/products/social-login/docs/google/">
 				{ __( 'Full guide', 'nhrrob-social-login' ) }
 			</External>
+		</details>
+	);
+}
+
+function GitHubSteps() {
+	return (
+		<details className={ P + 'provider__config' }>
+			<summary>
+				{ __(
+					'Get the ID and secret in 4 steps',
+					'nhrrob-social-login'
+				) }
+			</summary>
+			<ol className={ P + 'muted' }>
+				<li>
+					{ __(
+						'Open the console, sign in and press New OAuth App. The first time, it says Register a new application.',
+						'nhrrob-social-login'
+					) }
+				</li>
+				<li>
+					{ __(
+						'Enter your site’s name and its address.',
+						'nhrrob-social-login'
+					) }
+				</li>
+				<li>
+					{ __(
+						'Add the redirect URI below as the Redirect URI, and press Register application.',
+						'nhrrob-social-login'
+					) }
+				</li>
+				<li>
+					{ __(
+						'Copy the client ID here. At GitHub, press Generate a new client secret, copy that here too, and save.',
+						'nhrrob-social-login'
+					) }
+				</li>
+			</ol>
 		</details>
 	);
 }
@@ -232,6 +271,7 @@ function ProviderCard( { provider, values, setValues } ) {
 						</External>
 					</p>
 					{ provider.id === 'google' && <GoogleSteps /> }
+					{ provider.id === 'github' && <GitHubSteps /> }
 					<Field
 						id={ P + provider.id + '-redirect' }
 						label={ __( 'Redirect URI', 'nhrrob-social-login' ) }
