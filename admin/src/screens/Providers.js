@@ -428,6 +428,18 @@ export default function Providers( { data, setData } ) {
 				/>
 			) ) }
 
+			{ data.ready && (
+				<Note>
+					{ __(
+						'Already have an account here? Link it once on your profile, under Sign-in accounts, and the button logs you in. Every existing user does the same: a matching email address alone is not enough, since an address can change hands.',
+						'nhrrob-social-login'
+					) }{ ' ' }
+					<a href={ window.nhrrobSocialLoginApp.profile }>
+						{ __( 'Open your profile', 'nhrrob-social-login' ) }
+					</a>
+				</Note>
+			) }
+
 			<div className={ P + 'savebar' }>
 				<Button
 					variant="primary"

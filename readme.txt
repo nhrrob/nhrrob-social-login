@@ -1,21 +1,21 @@
-=== NHR Social Login ===
+=== NHR Social Login – AI-Ready Google, Apple & Email Login ===
 Contributors: nhrrob
 Tags: social login, google login, login, comments, magic link
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Log in, and comment, with Google, Microsoft, Apple, GitHub, Facebook, X, LinkedIn or a link by email.
+Log in and comment with Google, Apple, Microsoft and more, or a link by email. AI agents can check the setup, read-only.
 
 == Description ==
 
 🚀 [GitHub Repository](https://github.com/nhrrob/nhrrob-social-login) – Found a bug or have a feature request? Let us know!  
 💬 [Slack Community](https://join.slack.com/t/nhrrob/shared_invite/zt-2m3nyrl1f-eKv7wwJzsiALcg0nY6~e0Q) – Got questions or just want to chat? Come hang out with us on Slack!
 
-NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Facebook, X and LinkedIn) to the login form and above the comment form, so nobody has to type a password, or a name and email for every comment.
+NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Facebook, X and LinkedIn) to the login form and above the comment form, so nobody has to type a password, or a name and email for every comment. It is AI-ready: on WordPress 6.9 and later, an AI agent or MCP client can check how sign-in is set up, read-only and without ever seeing a secret.
 
 ### How it works
 - **Login form**: the buttons at the top of the form. It works on a moved login page too, such as the one NHR Secure sets up.
@@ -95,6 +95,12 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 6. "Sign-in accounts" on the profile screen: link and unlink.
 
 == Changelog ==
+
+= 0.4.1 - 21/12/2026 =
+* Added: The Providers screen says how existing users link a sign-in, with a link to your profile
+* Changed: The plugin's name is now "NHR Social Login – AI-Ready Google, Apple & Email Login"; your settings and linked accounts stay as they are
+* Improved: The message for an existing user who has not linked a sign-in yet says why, and what to do
+* Fixed: "Linked" and the Unlink button line up under Sign-in accounts on the profile screen
 
 = 0.4.0 - 21/12/2026 =
 * Added: Button layout, under Extras: full-width buttons, a row of icons, or Automatic, which picks by how many providers are on

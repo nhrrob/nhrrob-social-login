@@ -456,7 +456,7 @@ class Login {
 
 		$texts = [
 			'no_account' => __( 'There is no account with the email address of that account.', 'nhrrob-social-login' ),
-			'not_linked' => __( 'An account with that email address exists, but is not linked to this sign-in. Log in with your password, then link it under Profile.', 'nhrrob-social-login' ),
+			'not_linked' => __( 'You already have an account here with that email address. To keep it safe, log in with your password this once, then link this sign-in under Sign-in accounts on your profile. After that, the button logs you in.', 'nhrrob-social-login' ),
 			'cancelled'  => __( 'Signing in was cancelled.', 'nhrrob-social-login' ),
 			'expired'    => __( 'That sign-in took too long or was started in another browser. Please try again.', 'nhrrob-social-login' ),
 			'unverified' => __( 'That account has no verified email address, so it cannot sign in here.', 'nhrrob-social-login' ),

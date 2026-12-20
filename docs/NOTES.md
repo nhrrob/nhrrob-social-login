@@ -2,6 +2,11 @@
 
 What was done and what is left open, one section per day, newest first.
 
+## 2026-12-21
+
+- 0.4.1: the new display name (#48); a note on the Providers screen about linking, a clearer login message, and an even row under Sign-in accounts (#51). The sign-in flow is unchanged.
+- Issues now close at the release, with the `merged-to-main` label (#42). #10 is done: the plugin is on WordPress.org since 0.3.4.
+
 ## 2026-12-20
 
 - 0.4.0: one Button layout setting (Extras) for every place the buttons show: Automatic (stacked up to 4 providers, Icon row from 5), Stacked, Icon row. Mockups in `docs/design/button-layout/`. Checked on the dev site with 1, 4, 6 and 7 providers: login page, comment form (light, dark, phone width), shortcode, block, and saving the setting. WooCommerce's forms use the same markup but were not opened.

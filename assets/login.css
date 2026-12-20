@@ -202,6 +202,14 @@
 	width: 1px;
 }
 
+/* A provider's row under "Sign-in accounts" on the profile screen. */
+.nhrrob-social-login-account {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+}
+
 /* The block's note, in the editor only. */
 .nhrrob-social-login__note {
 	font-size: 12px;
