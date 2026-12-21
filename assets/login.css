@@ -210,6 +210,16 @@
 	gap: 6px 12px;
 }
 
+/* The status and the button keep one width, so every row lines up. */
+.nhrrob-social-login-account > span:first-child {
+	min-width: 6.5em;
+}
+
+.nhrrob-social-login-account .button {
+	min-width: 6em;
+	text-align: center;
+}
+
 /* The block's note, in the editor only. */
 .nhrrob-social-login__note {
 	font-size: 12px;
