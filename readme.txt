@@ -4,7 +4,7 @@ Tags: social login, google login, login, comments, magic link
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.1
+Stable tag: 0.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,9 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 6. "Sign-in accounts" on the profile screen: link and unlink.
 
 == Changelog ==
+
+= 0.4.2 - 21/12/2026 =
+* Fixed: The Link and Unlink buttons under Sign-in accounts on the profile screen are the same width and line up
 
 = 0.4.1 - 21/12/2026 =
 * Added: The Providers screen says how existing users link a sign-in, with a link to your profile
