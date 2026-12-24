@@ -13,6 +13,9 @@ define( 'ABSPATH', __DIR__ . '/' );
 // No allow-list: Accounts::in_domains() is tested on its own.
 define( 'NHRROB_SOCIAL_LOGIN_ALLOWED_DOMAINS', '' );
 
+// A version whose changelog has a linked line: see WhatsNewTest.
+define( 'NHRROB_SOCIAL_LOGIN_VERSION', '0.4.0' );
+
 require_once dirname( __DIR__ ) . '/vendor/autoload.php';
 
 WP_Mock::bootstrap();

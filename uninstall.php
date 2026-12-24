@@ -45,11 +45,11 @@ if ( is_multisite() ) {
 	nhrrob_social_login_uninstall_site();
 }
 
-// Users are shared by the network: their links to providers, pictures and flags go once. The accounts stay.
+// Users are shared by the network: their links to providers, pictures, flags and the version seen go once. The accounts stay.
 foreach ( [ 'google', 'microsoft', 'apple', 'github', 'facebook', 'x', 'linkedin' ] as $nhrrob_social_login_provider ) {
 	delete_metadata( 'user', 0, 'nhrrob_social_login_' . $nhrrob_social_login_provider . '_sub', '', true );
 }
 
-foreach ( [ 'picture', 'gravatar', 'no_password' ] as $nhrrob_social_login_meta ) {
+foreach ( [ 'picture', 'gravatar', 'no_password', 'seen_version' ] as $nhrrob_social_login_meta ) {
 	delete_metadata( 'user', 0, 'nhrrob_social_login_' . $nhrrob_social_login_meta, '', true );
 }
