@@ -1,6 +1,7 @@
 <?php
 /**
- * REST routes of the settings app: read and save the settings.
+ * REST routes of the settings app: read and save the settings, close the
+ * "New in" card.
  *
  * @package NHRRob\SocialLogin
  */
@@ -14,8 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Rest Class
  *
- * GET and POST nhrrob-social-login/v1/settings, for users who can manage
- * options. A secret is never in an answer: only whether one is set.
+ * GET and POST nhrrob-social-login/v1/settings, and POST /whats-new/seen, for
+ * users who can manage options. A secret is never in an answer: only whether
+ * one is set.
  */
 class Rest {
 
@@ -56,6 +58,27 @@ class Rest {
 				],
 			]
 		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/whats-new/seen',
+			[
+				'methods'             => 'POST',
+				'callback'            => [ $this, 'whats_new_seen' ],
+				'permission_callback' => [ Settings::class, 'can_manage' ],
+			]
+		);
+	}
+
+	/**
+	 * Close the "New in" card for the current user, until the next update.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public function whats_new_seen() {
+		WhatsNew::seen();
+
+		return rest_ensure_response( [ 'seen' => NHRROB_SOCIAL_LOGIN_VERSION ] );
 	}
 
 	/**

@@ -232,6 +232,7 @@ function ProviderCard( { provider, values, setValues } ) {
 
 	return (
 		<section
+			id={ P + 'provider-' + provider.id }
 			className={
 				P +
 				'panel ' +

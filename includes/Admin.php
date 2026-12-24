@@ -128,6 +128,7 @@ class Admin {
 				'siteName' => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 				'version'  => NHRROB_SOCIAL_LOGIN_VERSION,
 				'profile'  => admin_url( 'profile.php#nhrrob-social-login-accounts' ),
+				'whatsNew' => WhatsNew::card(),
 			]
 		);
 
