@@ -20,7 +20,7 @@ NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Face
 ### How it works
 - **Login form**: the buttons at the top of the form. It works on a moved login page too, such as the one NHR Secure sets up.
 - **Comment form**: a visitor who is not logged in sees the buttons, and comes back to the same post, logged in.
-- **Who gets in**: the user already linked to that account, or, when **New users** is on, a new account. An existing user links a provider on their profile screen first: a sign-in never takes over an account because the email address matches. Only email addresses the provider has verified are accepted.
+- **Who gets in**: the user already linked to that account, or, when **New users** is on, a new account. An existing user links a provider on their profile screen, or under Account details in WooCommerce's My account, first: a sign-in never takes over an account because the email address matches. Only email addresses the provider has verified are accepted.
 - **Registration stays closed**: new accounts are made only through the plugin. WordPress's own registration form ("Anyone can register" under Settings → General) can stay off, which keeps it away from bots.
 - **Two-factor**: users with two-factor switched on (NHR Secure or the Two Factor plugin) cannot sign in through this plugin, since it would skip their code; they log in with their password and code. Every sign-in goes through WordPress's own `wp_signon()`, so security plugins' checks (lockouts, expired accounts) apply, and activity logs and login alerts record it.
 
@@ -37,7 +37,7 @@ NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Face
 - **An email to you** about each new account.
 - **Button layout**: full-width buttons, a row of icons, or Automatic, which picks by how many providers are on.
 - **Anywhere**: the "Social login buttons" block and the `[nhrrob_social_login]` shortcode, with `label` and `redirect`.
-- **WooCommerce**: the buttons on My account and at checkout; new accounts get the Customer role.
+- **WooCommerce**: the buttons on My account and at checkout; new accounts get the Customer role. Customers link and unlink sign-in accounts under Account details.
 - **Settings → Social Login**: a screen in light and dark for all of it.
 
 ### For AI agents and MCP clients

@@ -42,7 +42,7 @@ includes/
   Avatar.php        the provider's picture as the avatar, when switched on (off by default)
   Shortcode.php     [nhrrob_social_login] and the nhrrob-social-login/buttons block (server-rendered)
   OneTap.php        Google One Tap
-  WooCommerce.php   the buttons on My account and checkout
+  WooCommerce.php   the buttons on My account and checkout; "Sign-in accounts" under Account details
   Notify.php        the email about new accounts
   MagicLink.php     wp-login.php?action=nhrrob_social_login_email: sign-in links by email
   VerifiedMark.php  the mark after a comment author's name
