@@ -1,7 +1,7 @@
 <?php
 /**
  * The sign-in a button starts: off to the provider and back, then logged in
- * (or, from the profile screen, the account linked).
+ * (or, from "Sign-in accounts", the account linked).
  *
  * @package NHRRob\SocialLogin
  */
@@ -281,7 +281,7 @@ class Login {
 		}
 
 		if ( ! empty( $saved['link_user'] ) ) {
-			Profile::link( (int) $saved['link_user'], $provider, $identity );
+			Profile::link( (int) $saved['link_user'], $provider, $identity, $saved['redirect_to'] );
 		}
 
 		$created = false;
@@ -456,7 +456,7 @@ class Login {
 
 		$texts = [
 			'no_account' => __( 'There is no account with the email address of that account.', 'nhrrob-social-login' ),
-			'not_linked' => __( 'You already have an account here with that email address. To keep it safe, log in with your password this once, then link this sign-in under Sign-in accounts on your profile. After that, the button logs you in.', 'nhrrob-social-login' ),
+			'not_linked' => __( 'You already have an account here with that email address. To keep it safe, log in with your password this once, then link this sign-in under Sign-in accounts on your profile or in your account details. After that, the button logs you in.', 'nhrrob-social-login' ),
 			'cancelled'  => __( 'Signing in was cancelled.', 'nhrrob-social-login' ),
 			'expired'    => __( 'That sign-in took too long or was started in another browser. Please try again.', 'nhrrob-social-login' ),
 			'unverified' => __( 'That account has no verified email address, so it cannot sign in here.', 'nhrrob-social-login' ),

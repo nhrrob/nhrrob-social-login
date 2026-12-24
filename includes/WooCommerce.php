@@ -1,8 +1,9 @@
 <?php
 /**
  * The buttons on WooCommerce's My account login and register forms, and
- * above its checkout login notice. Its hooks only fire when WooCommerce is
- * active, so there is no dependency on it.
+ * above its checkout login notice, and "Sign-in accounts" under My account's
+ * Account details. Its hooks only fire when WooCommerce is active, so there
+ * is no dependency on it.
  *
  * @package NHRRob\SocialLogin
  */
@@ -31,6 +32,32 @@ class WooCommerce {
 		add_action( 'woocommerce_register_form_start', [ $this, 'register_buttons' ] );
 		// The login notice is at priority 10.
 		add_action( 'woocommerce_before_checkout_form', [ $this, 'buttons' ], 9 );
+		add_action( 'woocommerce_before_edit_account_form', [ $this, 'notice' ] );
+		add_action( 'woocommerce_after_edit_account_form', [ $this, 'accounts' ] );
+	}
+
+	/**
+	 * "Sign-in accounts" under Account details, since WooCommerce keeps
+	 * customers out of the dashboard, and so off the profile screen.
+	 *
+	 * @return void
+	 */
+	public function accounts() {
+		Buttons::enqueue_style();
+		Profile::accounts( wp_get_current_user(), wc_get_account_endpoint_url( 'edit-account' ), 'shop_table' );
+	}
+
+	/**
+	 * The message after a link or unlink there.
+	 *
+	 * @return void
+	 */
+	public function notice() {
+		$message = Profile::message();
+
+		if ( $message ) {
+			wc_print_notice( esc_html( $message[1] ), $message[0] );
+		}
 	}
 
 	/**
