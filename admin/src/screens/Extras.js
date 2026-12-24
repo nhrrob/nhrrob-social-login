@@ -134,7 +134,10 @@ export default function Extras( { data, setData } ) {
 				) }
 			/>
 
-			<Panel title={ __( 'Button layout', 'nhrrob-social-login' ) }>
+			<Panel
+				id={ P + 'button-layout' }
+				title={ __( 'Button layout', 'nhrrob-social-login' ) }
+			>
 				<div className={ P + 'extras' }>
 					<span className={ P + 'muted' }>
 						{ __(

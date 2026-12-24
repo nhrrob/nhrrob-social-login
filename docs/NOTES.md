@@ -2,6 +2,10 @@
 
 What was done and what is left open, one section per day, newest first.
 
+## 2026-12-24
+
+- A "New in" card after an update (#57), see DECISIONS. The changelog is in English only, so its lines are too. Only 0.4.0's Button layout and 0.3.5's Google steps are linked so far, to have something to test with: the release that ships the card needs its own lines in `WhatsNew::TARGETS`, or no one sees it.
+
 ## 2026-12-21
 
 - 0.4.2: under Sign-in accounts, the status and the Link or Unlink button keep one width, so every row lines up (they shifted with "Linked" against "Not linked"). Checked on the dev site at desktop and phone width.

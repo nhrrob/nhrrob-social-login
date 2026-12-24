@@ -46,8 +46,9 @@ includes/
   Notify.php        the email about new accounts
   MagicLink.php     wp-login.php?action=nhrrob_social_login_email: sign-in links by email
   VerifiedMark.php  the mark after a comment author's name
+  WhatsNew.php      the "New in" card on the settings screen: changelog lines with a Show me button
   Admin.php         Settings → Social Login: mounts the React app, the Settings link on the Plugins screen
-  Rest.php          GET/POST nhrrob-social-login/v1/settings (manage_options; never a secret)
+  Rest.php          GET/POST nhrrob-social-login/v1/settings, POST /whats-new/seen (manage_options; never a secret)
   Abilities.php     nhrrob-social-login/get-status (read-only)
 assets/login.css  the buttons, the verified mark
 assets/login.js   moves the buttons to the top of the login form
@@ -82,6 +83,7 @@ These stay as they are once an add-on uses them.
 | user meta `nhrrob_social_login_<provider>_sub` | the linked account's ID at that provider (Google: `nhrrob_social_login_google_sub`, as before) |
 | user meta `nhrrob_social_login_picture` | the provider's picture address (`_gravatar`, from before 0.3.3, is only deleted on uninstall) |
 | user meta `nhrrob_social_login_no_password` | set on accounts the plugin made, until they set a password: unlinking the last account is refused |
+| user meta `nhrrob_social_login_seen_version` | the version whose "New in" card the user closed, or that had nothing to show them |
 | transient `nhrrob_social_login_<sha256 of state>`, 10 minutes | a sign-in in progress: provider, nonce, PKCE verifier, redirect_to, source, link_user, add-on data |
 | transient `nhrrob_social_login_magic_<sha256 of token>`, 15 minutes | a sign-in link: email, redirect_to, source |
 | transient `nhrrob_social_login_rate_<email|ip>_<hash>`, 1 hour | sign-in link requests counted |
@@ -113,7 +115,7 @@ The dev copy is in `~/Sites/nhrrob-dev/wp-content/plugins/`. Without real client
 
 Releases are made by hand, as in Secure and Post Insights; nothing is tagged on a version change.
 
-1. On a branch: raise `Version` in the header (and the class constant), `Stable tag` and `package.json`'s `version`, and add a `= x.y.z =` section under `== Changelog ==` in `readme.txt`. Merge it into `main`.
+1. On a branch: raise `Version` in the header (and the class constant), `Stable tag` and `package.json`'s `version`, and add a `= x.y.z =` section under `== Changelog ==` in `readme.txt`. For each line that leads to a setting, add its first words and its place to `WhatsNew::TARGETS`: the settings screen shows those lines once after the update, and shows no card without them. Merge it into `main`.
 2. Tag `main` and push the tag: `git tag v<version> && git push origin v<version>`. The tag push runs `deploy-on-pushing-a-new-tag.yml`, which sends the version to WordPress.org with the `SVN_USERNAME` and `SVN_PASSWORD` secrets and, in a separate job, makes the GitHub release with that version's changelog from `readme.txt`; don't make one by hand.
 3. To change only the readme or the listing's images, push to `trunk`. Bring `trunk` up to `main` after each release.
 4. Close the released issues: `gh issue list --label merged-to-main --state open`. Run each one's "After release" checklist, if it has one, on a live site with the new version. Then close it with "Released in X.Y.Z" and remove the label. An issue whose check fails stays open with a comment saying what failed. The changelog and the Props come from the same list.
