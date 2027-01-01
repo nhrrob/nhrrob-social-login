@@ -13,7 +13,8 @@ Log in and comment with Google, Apple, Microsoft and more, or a link by email. A
 == Description ==
 
 🚀 [GitHub Repository](https://github.com/nhrrob/nhrrob-social-login) – Found a bug or have a feature request? Let us know!  
-💬 [Slack Community](https://join.slack.com/t/nhrrob/shared_invite/zt-2m3nyrl1f-eKv7wwJzsiALcg0nY6~e0Q) – Got questions or just want to chat? Come hang out with us on Slack!
+💬 [Slack Community](https://join.slack.com/t/nhrrob/shared_invite/zt-2m3nyrl1f-eKv7wwJzsiALcg0nY6~e0Q) – Got questions or just want to chat? Come hang out with us on Slack!  
+📝 [Log in and comment with Google](https://nazmulrobin.com/blog/log-in-and-comment-with-google-nhr-social-login/) – how I use it on my own blog.
 
 NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Facebook, X and LinkedIn) to the login form and above the comment form, so nobody has to type a password, or a name and email for every comment. It is AI-ready: on WordPress 6.9 and later, an AI agent or MCP client can check how sign-in is set up, read-only and without ever seeing a secret.
 
