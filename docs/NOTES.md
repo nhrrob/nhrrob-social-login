@@ -4,6 +4,7 @@ What was done and what is left open, one section per day, newest first.
 
 ## 2027-01-02
 
+- 0.5.0 prepared: the two-factor setting (#62).
 - A setting under Extras, off by default, lets users with two-factor sign in with a provider or One Tap (#62); sign-in links by email stay refused. Checked on a throwaway site with faked Google answers. With NHR Secure the code is skipped, and its lockout and expired accounts still refuse. The Two Factor plugin asks for its own code after the provider, since it does so on `wp_login`; the page the sign-in started from is lost there, as its form goes to its own default.
 
 ## 2026-12-21
