@@ -21,6 +21,7 @@ const NAMES = [
 	'button_layout',
 	'one_tap',
 	'magic_link',
+	'allow_2fa_users',
 	'use_avatar',
 	'verified_mark',
 	'notify_admin',
@@ -221,6 +222,18 @@ export default function Extras( { data, setData } ) {
 						) }
 						text={ __(
 							'"Email me a sign-in link" next to the buttons, for readers without an account at any provider. A link works once, for 15 minutes; requests are limited per address and per IP address. Users with two-factor never get one.',
+							'nhrrob-social-login'
+						) }
+					/>
+					<Toggle
+						checked={ values.allow_2fa_users }
+						onChange={ ( on ) => set( 'allow_2fa_users', on ) }
+						title={ __(
+							'Let users with two-factor sign in with a provider',
+							'nhrrob-social-login'
+						) }
+						text={ __(
+							"A risk, so off by default. NHR Secure's code is skipped, so whoever gets into the provider account gets in here. The Two Factor plugin still asks for its own code. Sign-in links by email stay refused.",
 							'nhrrob-social-login'
 						) }
 					/>

@@ -307,8 +307,8 @@ class Login {
 	 * @return void
 	 */
 	public static function log_in( $user, $provider, $created, $redirect_to, $source, $data = [] ) {
-		// A login here never reaches the two-factor step, so users with two-factor log in with their password and code.
-		if ( ! self::allowed( $user ) ) {
+		// A login here can skip the two-factor code, so users with two-factor log in with their password and code, unless the site lets them in with a provider.
+		if ( ! self::allowed( $user, $provider ) ) {
 			self::fail( 'two_factor' );
 		}
 
@@ -373,29 +373,32 @@ class Login {
 
 	/**
 	 * Whether a user may log in through this plugin: anyone without
-	 * two-factor, as NHR Secure or the Two Factor plugin keeps it. No user
-	 * yet (a new account) may.
+	 * two-factor, as NHR Secure or the Two Factor plugin keeps it, and with
+	 * the `allow_2fa_users` setting on, anyone who comes from a provider. No
+	 * user yet (a new account) may.
 	 *
-	 * @param \WP_User|false|null $user User, or none.
+	 * @param \WP_User|false|null $user     User, or none.
+	 * @param string              $provider Provider ID, or 'email' for a sign-in link, which the setting never covers.
 	 * @return bool
 	 */
-	public static function allowed( $user ) {
+	public static function allowed( $user, $provider = 'email' ) {
 		if ( ! $user ) {
 			return true;
 		}
 
 		$two_factor = ( is_callable( [ '\NHRRob\Secure\Services\TwoFactor', 'is_on' ] ) && \NHRRob\Secure\Services\TwoFactor::is_on( $user->ID ) )
 			|| ( is_callable( [ '\Two_Factor_Core', 'is_user_using_two_factor' ] ) && \Two_Factor_Core::is_user_using_two_factor( $user->ID ) );
+		$allowed    = ! $two_factor || ( 'email' !== $provider && Settings::value( 'allow_2fa_users' ) );
 
 		/**
 		 * Whether a user may log in with a provider, One Tap or a link by
 		 * email. Return false for a user with two-factor from a plugin this
 		 * one does not know.
 		 *
-		 * @param bool     $allowed Whether the user has no two-factor that this plugin knows of.
+		 * @param bool     $allowed Whether the user has no two-factor that this plugin knows of, or the setting lets them in with a provider.
 		 * @param \WP_User $user    The user.
 		 */
-		return (bool) apply_filters( 'nhrrob_social_login_allowed', ! $two_factor, $user );
+		return (bool) apply_filters( 'nhrrob_social_login_allowed', $allowed, $user );
 	}
 
 	/**

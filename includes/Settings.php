@@ -51,6 +51,7 @@ class Settings {
 			'one_tap'         => 'off',
 			'notify_admin'    => false,
 			'magic_link'      => false,
+			'allow_2fa_users' => false,
 			'verified_mark'   => false,
 			'button_layout'   => 'automatic',
 		];
@@ -111,6 +112,7 @@ class Settings {
 		$clean['one_tap']         = in_array( $one_tap, self::ONE_TAP, true ) ? $one_tap : 'off';
 		$clean['notify_admin']    = ! empty( $input['notify_admin'] );
 		$clean['magic_link']      = ! empty( $input['magic_link'] );
+		$clean['allow_2fa_users'] = ! empty( $input['allow_2fa_users'] );
 		$clean['verified_mark']   = ! empty( $input['verified_mark'] );
 		$clean['button_layout']   = in_array( $layout, self::BUTTON_LAYOUTS, true ) ? $layout : $defaults['button_layout'];
 

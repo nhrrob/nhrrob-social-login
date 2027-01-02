@@ -4,7 +4,7 @@ Tags: social login, google login, login, comments, magic link
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.2
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,8 @@ Log in and comment with Google, Apple, Microsoft and more, or a link by email. A
 == Description ==
 
 🚀 [GitHub Repository](https://github.com/nhrrob/nhrrob-social-login) – Found a bug or have a feature request? Let us know!  
-💬 [Slack Community](https://join.slack.com/t/nhrrob/shared_invite/zt-2m3nyrl1f-eKv7wwJzsiALcg0nY6~e0Q) – Got questions or just want to chat? Come hang out with us on Slack!
+💬 [Slack Community](https://join.slack.com/t/nhrrob/shared_invite/zt-2m3nyrl1f-eKv7wwJzsiALcg0nY6~e0Q) – Got questions or just want to chat? Come hang out with us on Slack!  
+📝 [Log in and comment with Google](https://nazmulrobin.com/blog/log-in-and-comment-with-google-nhr-social-login/) – how I use it on my own blog.
 
 NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Facebook, X and LinkedIn) to the login form and above the comment form, so nobody has to type a password, or a name and email for every comment. It is AI-ready: on WordPress 6.9 and later, an AI agent or MCP client can check how sign-in is set up, read-only and without ever seeing a secret.
 
@@ -22,7 +23,7 @@ NHR Social Login adds "Continue with Google" (and Microsoft, Apple, GitHub, Face
 - **Comment form**: a visitor who is not logged in sees the buttons, and comes back to the same post, logged in.
 - **Who gets in**: the user already linked to that account, or, when **New users** is on, a new account. An existing user links a provider on their profile screen first: a sign-in never takes over an account because the email address matches. Only email addresses the provider has verified are accepted.
 - **Registration stays closed**: new accounts are made only through the plugin. WordPress's own registration form ("Anyone can register" under Settings → General) can stay off, which keeps it away from bots.
-- **Two-factor**: users with two-factor switched on (NHR Secure or the Two Factor plugin) cannot sign in through this plugin, since it would skip their code; they log in with their password and code. Every sign-in goes through WordPress's own `wp_signon()`, so security plugins' checks (lockouts, expired accounts) apply, and activity logs and login alerts record it.
+- **Two-factor**: users with two-factor switched on (NHR Secure or the Two Factor plugin) cannot sign in through this plugin, since it would skip their code; they log in with their password and code. A setting under Extras, off by default, lets them sign in with a provider: NHR Secure's code is then skipped, so whoever gets into the provider account gets in, while the Two Factor plugin still asks for its own code. Sign-in links by email stay refused. Every sign-in goes through WordPress's own `wp_signon()`, so security plugins' checks (lockouts, expired accounts) apply, and activity logs and login alerts record it.
 
 ### Everything in it
 - **Seven providers**: Google, Microsoft (personal, work and school accounts), Apple, GitHub, Facebook, X and LinkedIn, each with its own on/off, credentials (best kept in `wp-config.php`) and redirect URI.
@@ -95,6 +96,9 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 6. "Sign-in accounts" on the profile screen: link and unlink.
 
 == Changelog ==
+
+= 0.5.0 - 02/01/2027 =
+* Added: A setting under Extras lets users with two-factor sign in with a provider. It is off by default, because the two-factor code of NHR Secure is then skipped
 
 = 0.4.2 - 21/12/2026 =
 * Fixed: The Link and Unlink buttons under Sign-in accounts on the profile screen are the same width and line up
