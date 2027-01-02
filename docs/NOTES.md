@@ -2,8 +2,13 @@
 
 What was done and what is left open, one section per day, newest first.
 
+## 2027-01-02
+
+- A setting under Extras, off by default, lets users with two-factor sign in with a provider or One Tap (#62); sign-in links by email stay refused. Checked on a throwaway site with faked Google answers. With NHR Secure the code is skipped, and its lockout and expired accounts still refuse. The Two Factor plugin asks for its own code after the provider, since it does so on `wp_login`; the page the sign-in started from is lost there, as its form goes to its own default.
+
 ## 2026-12-21
 
+- A `dev` branch, as in NHR Secure: pull requests go into `dev`, a release pull request takes `dev` into `main`, and `merged-to-dev.yml` labels the issues a merged pull request refers to. The `merged-to-main` label is renamed `merged-to-dev`.
 - 0.4.2: under Sign-in accounts, the status and the Link or Unlink button keep one width, so every row lines up (they shifted with "Linked" against "Not linked"). Checked on the dev site at desktop and phone width.
 - 0.4.1: the new display name (#48); a note on the Providers screen about linking, a clearer login message, and an even row under Sign-in accounts (#51). The sign-in flow is unchanged.
 - Issues now close at the release, with the `merged-to-main` label (#42). #10 is done: the plugin is on WordPress.org since 0.3.4.
