@@ -9,20 +9,40 @@ import api from './api';
 import AppShell from './components/AppShell';
 import { ToastProvider } from './components/ToastProvider';
 import { Loading, Note } from './components/ui';
+import WhatsNew from './components/WhatsNew';
 import Accounts from './screens/Accounts';
 import Extras from './screens/Extras';
 import Providers from './screens/Providers';
+
+// Move the keyboard and a screen reader to a heading.
+const focusHeading = ( heading, options ) => {
+	heading.tabIndex = -1;
+	heading.focus( options );
+};
 
 export default function App( { boot } ) {
 	const [ active, setActive ] = useState( 'setup' );
 	const [ data, setData ] = useState( null );
 	const [ failed, setFailed ] = useState( '' );
+	const [ news, setNews ] = useState( boot.whatsNew );
+	const [ target, setTarget ] = useState( '' );
 
 	useEffect( () => {
 		api( '/settings' )
 			.then( setData )
 			.catch( ( e ) => setFailed( e.message || String( e ) ) );
 	}, [] );
+
+	// After "Show me" opened a screen: bring the card into view, with the
+	// focus on its heading, which a screen reader then reads.
+	useEffect( () => {
+		const card = target && document.getElementById( target );
+		if ( card ) {
+			card.scrollIntoView();
+			focusHeading( card.querySelector( 'h2' ), { preventScroll: true } );
+		}
+		setTarget( '' );
+	}, [ target ] );
 
 	/**
 	 * The app's sidebar groups and screens. Another plugin adds its own here,
@@ -83,12 +103,34 @@ export default function App( { boot } ) {
 		content = <Note tone="warn">{ failed }</Note>;
 	} else if ( data ) {
 		content = (
-			<Screen
-				boot={ boot }
-				data={ data }
-				setData={ setData }
-				navigate={ setActive }
-			/>
+			<>
+				{ news && active === 'setup' && (
+					<WhatsNew
+						version={ boot.version }
+						card={ news }
+						onShow={ ( line ) => {
+							setActive( line.screen );
+							setTarget( line.target );
+						} }
+						onClose={ () => {
+							// The focused button goes away with the card.
+							const heading = document.querySelector(
+								'.nhrrob-social-login-screen__title'
+							);
+							if ( heading ) {
+								focusHeading( heading );
+							}
+							setNews( null );
+						} }
+					/>
+				) }
+				<Screen
+					boot={ boot }
+					data={ data }
+					setData={ setData }
+					navigate={ setActive }
+				/>
+			</>
 		);
 	}
 
