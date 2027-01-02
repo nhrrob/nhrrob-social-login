@@ -281,7 +281,7 @@ class Login {
 		}
 
 		if ( ! empty( $saved['link_user'] ) ) {
-			Profile::link( (int) $saved['link_user'], $provider, $identity, $saved['redirect_to'] );
+			Profile::link( (int) $saved['link_user'], $provider, $identity );
 		}
 
 		$created = false;

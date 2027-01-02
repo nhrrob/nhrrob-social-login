@@ -18,9 +18,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Profile Class
  *
- * Linking is only on a user's own profile, since it signs in at the provider
- * as them. Unlinking is on their own profile and, for anyone who may edit
- * them, on their edit screen. Each change has a nonce.
+ * Linking is only for a user's own account, on their profile or WooCommerce's
+ * Account details, since it signs in at the provider as them. Unlinking is
+ * there too and, for anyone who may edit them, on their edit screen. Each
+ * change has a nonce.
  */
 class Profile {
 
@@ -38,6 +39,8 @@ class Profile {
 		add_action( 'admin_enqueue_scripts', [ $this, 'assets' ] );
 		add_action( 'admin_post_' . self::UNLINK, [ $this, 'unlink' ] );
 		add_action( 'admin_notices', [ $this, 'notice' ] );
+		add_action( 'woocommerce_before_edit_account_form', [ $this, 'notice' ] );
+		add_action( 'woocommerce_after_edit_account_form', [ $this, 'account_details' ] );
 		add_action( 'profile_update', [ $this, 'password_changed' ], 10, 2 );
 		add_action( 'after_password_reset', [ $this, 'password_reset' ] );
 	}
@@ -55,24 +58,12 @@ class Profile {
 	}
 
 	/**
-	 * The section on the profile and user edit screens.
+	 * The section on the profile, user edit and WooCommerce account screens.
 	 *
 	 * @param \WP_User $user The user being shown.
 	 * @return void
 	 */
 	public function section( $user ) {
-		self::accounts( $user, self::screen_url( $user->ID ), 'form-table' );
-	}
-
-	/**
-	 * The heading and a row for each provider.
-	 *
-	 * @param \WP_User $user  The user being shown.
-	 * @param string   $back  Where a link or unlink comes back to.
-	 * @param string   $table CSS class of the table.
-	 * @return void
-	 */
-	public static function accounts( $user, $back, $table ) {
 		$linked = Providers::linked( $user->ID );
 		$own    = get_current_user_id() === $user->ID;
 		$rows   = [];
@@ -80,11 +71,11 @@ class Profile {
 		foreach ( Providers::all() as $id => $provider ) {
 			if ( isset( $linked[ $id ] ) ) {
 				$action = self::can_unlink( $user->ID, $id )
-					? sprintf( '<a class="button wp-element-button" href="%1$s">%2$s</a>', esc_url( self::unlink_url( $user->ID, $id, $back ) ), esc_html__( 'Unlink', 'nhrrob-social-login' ) )
+					? sprintf( '<a class="button wp-element-button" href="%1$s">%2$s</a>', esc_url( self::unlink_url( $user->ID, $id ) ), esc_html__( 'Unlink', 'nhrrob-social-login' ) )
 					: '<span class="description">' . esc_html__( 'The only way in: set a password first to unlink it.', 'nhrrob-social-login' ) . '</span>';
 				$rows[] = [ $provider, esc_html__( 'Linked', 'nhrrob-social-login' ), $action ];
 			} elseif ( $own && $provider->active() ) {
-				$link   = Login::start_url( $id, $back, 'profile' );
+				$link   = Login::start_url( $id, self::url( $user->ID ), 'profile' );
 				$rows[] = [ $provider, esc_html__( 'Not linked', 'nhrrob-social-login' ), sprintf( '<a class="button wp-element-button" href="%1$s">%2$s</a>', esc_url( $link ), esc_html__( 'Link', 'nhrrob-social-login' ) ) ];
 			}
 		}
@@ -93,7 +84,7 @@ class Profile {
 			return;
 		}
 
-		echo '<h2 id="nhrrob-social-login-accounts">' . esc_html__( 'Sign-in accounts', 'nhrrob-social-login' ) . '</h2><table class="' . esc_attr( $table ) . '" role="presentation"><tbody>';
+		echo '<h2 id="nhrrob-social-login-accounts">' . esc_html__( 'Sign-in accounts', 'nhrrob-social-login' ) . '</h2><table class="form-table shop_table" role="presentation"><tbody>';
 
 		foreach ( $rows as $row ) {
 			// The status and action are escaped above.
@@ -104,15 +95,24 @@ class Profile {
 	}
 
 	/**
-	 * Link a provider account to the logged-in user who started it from their profile.
+	 * The section under WooCommerce's Account details.
+	 *
+	 * @return void
+	 */
+	public function account_details() {
+		Buttons::enqueue_style();
+		$this->section( wp_get_current_user() );
+	}
+
+	/**
+	 * Link a provider account to the logged-in user who started it from "Sign-in accounts".
 	 *
 	 * @param int      $user_id  User who started the link.
 	 * @param Provider $provider Provider.
 	 * @param array    $identity Verified identity.
-	 * @param string   $back     Where the link was started.
 	 * @return void
 	 */
-	public static function link( $user_id, Provider $provider, array $identity, $back = '' ) {
+	public static function link( $user_id, Provider $provider, array $identity ) {
 		$result = 'linked';
 		$other  = Accounts::linked_user( $provider->meta_key(), $identity['sub'] );
 
@@ -130,7 +130,8 @@ class Profile {
 			}
 		}
 
-		self::go_back( $result, $back, admin_url( 'profile.php' ) );
+		wp_safe_redirect( add_query_arg( self::NOTICE, $result, self::url( get_current_user_id() ) ) );
+		exit;
 	}
 
 	/**
@@ -159,33 +160,23 @@ class Profile {
 			$result = 'unlinked';
 		}
 
-		self::go_back( $result, isset( $_GET['redirect_to'] ) ? esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ) : '', self::screen_url( $user_id ) );
-	}
-
-	/**
-	 * Back to where a link or unlink started, with its result.
-	 *
-	 * @param string $result   Code of the message to show.
-	 * @param string $back     Where it started.
-	 * @param string $fallback Where to go when that is empty or on another site.
-	 * @return void
-	 */
-	private static function go_back( $result, $back, $fallback ) {
-		// wp_validate_redirect() returns an empty address as it is, not the fallback.
-		$back = '' !== $back ? wp_validate_redirect( $back, $fallback ) : $fallback;
-
-		wp_safe_redirect( add_query_arg( self::NOTICE, $result, $back ) );
+		wp_safe_redirect( add_query_arg( self::NOTICE, $result, self::url( $user_id ) ) );
 		exit;
 	}
 
 	/**
-	 * The dashboard screen that shows a user's accounts.
+	 * The screen that shows a user's accounts. WooCommerce keeps customers
+	 * out of the dashboard, so theirs is My account, Account details.
 	 *
 	 * @param int $user_id User ID.
 	 * @return string
 	 */
-	private static function screen_url( $user_id ) {
-		return get_current_user_id() === $user_id ? admin_url( 'profile.php' ) : add_query_arg( 'user_id', $user_id, admin_url( 'user-edit.php' ) );
+	private static function url( $user_id ) {
+		if ( get_current_user_id() !== $user_id ) {
+			return add_query_arg( 'user_id', $user_id, admin_url( 'user-edit.php' ) );
+		}
+
+		return function_exists( 'wc_get_account_endpoint_url' ) && ! current_user_can( 'edit_posts' ) ? wc_get_account_endpoint_url( 'edit-account' ) : admin_url( 'profile.php' );
 	}
 
 	/**
@@ -206,17 +197,15 @@ class Profile {
 	 *
 	 * @param int    $user_id  User ID.
 	 * @param string $provider Provider ID.
-	 * @param string $back     Where to come back to.
 	 * @return string
 	 */
-	private static function unlink_url( $user_id, $provider, $back ) {
+	private static function unlink_url( $user_id, $provider ) {
 		return wp_nonce_url(
 			add_query_arg(
 				[
-					'action'      => self::UNLINK,
-					'user_id'     => $user_id,
-					'provider'    => $provider,
-					'redirect_to' => rawurlencode( $back ),
+					'action'   => self::UNLINK,
+					'user_id'  => $user_id,
+					'provider' => $provider,
 				],
 				admin_url( 'admin-post.php' )
 			),
@@ -225,11 +214,11 @@ class Profile {
 	}
 
 	/**
-	 * The message after a link or unlink.
+	 * The notice after a link or unlink, on the profile, user edit and WooCommerce account screens.
 	 *
-	 * @return string[] Its type (success or error) and text, or empty.
+	 * @return void
 	 */
-	public static function message() {
+	public function notice() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks one of the fixed messages below.
 		$code  = isset( $_GET[ self::NOTICE ] ) ? sanitize_key( wp_unslash( $_GET[ self::NOTICE ] ) ) : '';
 		$texts = [
@@ -241,23 +230,22 @@ class Profile {
 			'link_failed' => [ 'error', __( 'The account could not be linked. Please try again.', 'nhrrob-social-login' ) ],
 		];
 
-		return isset( $texts[ $code ] ) ? $texts[ $code ] : [];
-	}
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-	/**
-	 * That message on the profile and user edit screens.
-	 *
-	 * @return void
-	 */
-	public function notice() {
-		$message = self::message();
-		$screen  = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-
-		if ( ! $message || ! $screen || ! in_array( $screen->id, [ 'profile', 'user-edit' ], true ) ) {
+		if ( ! isset( $texts[ $code ] ) ) {
 			return;
 		}
 
-		printf( '<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>', esc_attr( $message[0] ), esc_html( $message[1] ) );
+		if ( doing_action( 'woocommerce_before_edit_account_form' ) ) {
+			wc_print_notice( esc_html( $texts[ $code ][1] ), $texts[ $code ][0] );
+			return;
+		}
+
+		if ( ! $screen || ! in_array( $screen->id, [ 'profile', 'user-edit' ], true ) ) {
+			return;
+		}
+
+		printf( '<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>', esc_attr( $texts[ $code ][0] ), esc_html( $texts[ $code ][1] ) );
 	}
 
 	/**

@@ -75,7 +75,7 @@ When you switch on the provider's picture as the avatar (it is off by default), 
 == Frequently Asked Questions ==
 
 = Can someone take over an account by using an account with its email address? =
-No. A provider account signs in only as the user it is linked to, and a user links it on their own profile screen while logged in. A sign-in with an address that belongs to an existing, unlinked user is refused, since an address can change hands. For Microsoft work and school accounts the address is taken only with the `xms_edov` claim, which you add as an optional claim in the app registration, since an organisation can type any address there.
+No. A provider account signs in only as the user it is linked to, and a user links it while logged in, on their own profile screen or under Account details in WooCommerce's My account. A sign-in with an address that belongs to an existing, unlinked user is refused, since an address can change hands. For Microsoft work and school accounts the address is taken only with the `xms_edov` claim, which you add as an optional claim in the app registration, since an organisation can type any address there.
 
 = What is stored? =
 The settings in one option. For each linked user, the provider account's ID in user meta (`nhrrob_social_login_<provider>_sub`), and the picture address. Sign-ins and sign-in links in progress are kept for 10 and 15 minutes in transients, with a cookie that ties them to the browser.

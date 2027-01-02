@@ -9,13 +9,20 @@ use PHPUnit\Framework\TestCase;
 use WP_Mock;
 
 /**
- * A link or unlink comes back to the page it was started from, My account
- * for a WooCommerce customer, and never to another site.
+ * A link or unlink comes back to the screen that shows the user's accounts:
+ * My account for a WooCommerce customer.
  */
 class ProfileTest extends TestCase {
 
 	const ACCOUNT = 'https://shop.test/my-account/edit-account/';
 	const PROFILE = 'https://shop.test/wp-admin/profile.php';
+
+	/**
+	 * Whether the current user may edit posts: false for a customer.
+	 *
+	 * @var bool
+	 */
+	private $staff = false;
 
 	protected function setUp(): void {
 		WP_Mock::setUp();
@@ -26,14 +33,15 @@ class ProfileTest extends TestCase {
 				return 'https://shop.test/wp-admin/' . $path;
 			}
 		);
-		WP_Mock::userFunction( 'wp_validate_redirect' )->andReturnUsing(
-			function ( $url, $fallback ) {
-				return 0 === strpos( $url, 'https://shop.test/' ) ? $url : $fallback;
-			}
-		);
 		WP_Mock::userFunction( 'add_query_arg' )->andReturnUsing(
 			function ( $key, $value, $url ) {
-				return $url . '?' . $key . '=' . $value;
+				return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . $key . '=' . $value;
+			}
+		);
+		WP_Mock::userFunction( 'wc_get_account_endpoint_url' )->andReturn( self::ACCOUNT );
+		WP_Mock::userFunction( 'current_user_can' )->andReturnUsing(
+			function ( $capability ) {
+				return 'edit_posts' === $capability ? $this->staff : true;
 			}
 		);
 		// Every way out ends in a redirect and exit: stop at the redirect.
@@ -43,7 +51,6 @@ class ProfileTest extends TestCase {
 			}
 		);
 		WP_Mock::userFunction( 'wp_unslash' )->andReturnArg( 0 );
-		WP_Mock::userFunction( 'esc_url_raw' )->andReturnArg( 0 );
 		WP_Mock::userFunction( 'sanitize_key' )->andReturnArg( 0 );
 		WP_Mock::userFunction( 'absint' )->andReturnUsing( 'intval' );
 	}
@@ -53,19 +60,18 @@ class ProfileTest extends TestCase {
 		WP_Mock::tearDown();
 	}
 
-	private function link( $user_id, $back ) {
+	private function link( $user_id ) {
 		try {
-			Profile::link( $user_id, Providers::get( 'google' ), [ 'sub' => 'google-1' ], $back );
+			Profile::link( $user_id, Providers::get( 'google' ), [ 'sub' => 'google-1' ] );
 		} catch ( \RuntimeException $redirect ) {
 			return $redirect->getMessage();
 		}
 	}
 
-	private function unlink( $back ) {
+	private function unlink( $user_id = 7 ) {
 		$_GET = [
-			'user_id'     => '7',
-			'provider'    => 'google',
-			'redirect_to' => $back,
+			'user_id'  => (string) $user_id,
+			'provider' => 'google',
 		];
 
 		try {
@@ -80,58 +86,48 @@ class ProfileTest extends TestCase {
 		WP_Mock::userFunction( 'update_user_meta' )->once()->with( 7, Login::META_SUB, 'google-1' );
 	}
 
-	public function testALinkComesBackToMyAccount() {
+	public function testACustomersLinkComesBackToMyAccount() {
 		$this->no_link_yet();
 
-		$this->assertSame( self::ACCOUNT . '?nhrrob_social_login_notice=linked', $this->link( 7, self::ACCOUNT ) );
+		$this->assertSame( self::ACCOUNT . '?nhrrob_social_login_notice=linked', $this->link( 7 ) );
 	}
 
-	/**
-	 * @dataProvider elsewhere
-	 */
-	public function testALinkNeverLeavesTheSite( $back ) {
+	public function testAnAuthorsLinkComesBackToTheProfile() {
+		$this->staff = true;
 		$this->no_link_yet();
 
-		$this->assertSame( self::PROFILE . '?nhrrob_social_login_notice=linked', $this->link( 7, $back ) );
-	}
-
-	public function elsewhere() {
-		return [
-			'no address'   => [ '' ],
-			'another site' => [ 'https://evil.test/' ],
-		];
+		$this->assertSame( self::PROFILE . '?nhrrob_social_login_notice=linked', $this->link( 7 ) );
 	}
 
 	public function testALinkStartedByAnotherUserIsRefused() {
 		WP_Mock::userFunction( 'update_user_meta' )->never();
 
-		$this->assertSame( self::ACCOUNT . '?nhrrob_social_login_notice=link_failed', $this->link( 8, self::ACCOUNT ) );
+		$this->assertSame( self::ACCOUNT . '?nhrrob_social_login_notice=link_failed', $this->link( 8 ) );
 	}
 
-	public function testAnUnlinkComesBackToMyAccount() {
-		$this->can_edit( 'google-1', '' );
+	public function testACustomersUnlinkComesBackToMyAccount() {
+		$this->can_edit( 7, 'google-1', '' );
 		WP_Mock::userFunction( 'delete_user_meta' )->once()->with( 7, Login::META_SUB );
 
-		$this->assertSame( self::ACCOUNT . '?nhrrob_social_login_notice=unlinked', $this->unlink( self::ACCOUNT ) );
+		$this->assertSame( self::ACCOUNT . '?nhrrob_social_login_notice=unlinked', $this->unlink() );
 	}
 
-	public function testAnUnlinkNeverLeavesTheSite() {
-		$this->can_edit( 'google-1', '' );
-		WP_Mock::userFunction( 'delete_user_meta' );
+	public function testUnlinkingAnotherUserComesBackToTheirScreen() {
+		$this->can_edit( 9, 'google-1', '' );
+		WP_Mock::userFunction( 'delete_user_meta' )->once()->with( 9, Login::META_SUB );
 
-		$this->assertSame( self::PROFILE . '?nhrrob_social_login_notice=unlinked', $this->unlink( 'https://evil.test/' ) );
+		$this->assertSame( 'https://shop.test/wp-admin/user-edit.php?user_id=9&nhrrob_social_login_notice=unlinked', $this->unlink( 9 ) );
 	}
 
 	public function testTheLastWayInStays() {
-		$this->can_edit( 'google-1', '1' );
+		$this->can_edit( 7, 'google-1', '1' );
 		WP_Mock::userFunction( 'delete_user_meta' )->never();
 
-		$this->assertSame( self::ACCOUNT . '?nhrrob_social_login_notice=unlink_last', $this->unlink( self::ACCOUNT ) );
+		$this->assertSame( self::ACCOUNT . '?nhrrob_social_login_notice=unlink_last', $this->unlink() );
 	}
 
-	private function can_edit( $sub, $no_password ) {
-		WP_Mock::userFunction( 'check_admin_referer' )->once()->with( 'nhrrob_social_login_unlink_7_google' );
-		WP_Mock::userFunction( 'current_user_can' )->with( 'edit_user', 7 )->andReturn( true );
+	private function can_edit( $id, $sub, $no_password ) {
+		WP_Mock::userFunction( 'check_admin_referer' )->once()->with( 'nhrrob_social_login_unlink_' . $id . '_google' );
 		WP_Mock::userFunction( 'get_user_meta' )->andReturnUsing(
 			function ( $user_id, $key ) use ( $sub, $no_password ) {
 				$meta = [

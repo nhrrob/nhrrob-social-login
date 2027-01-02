@@ -17,7 +17,7 @@ Status: 0.4.1 (seven providers, sign-in links by email, One Tap and the rest of 
 ## Rules that are specific to this plugin
 
 1. **Secrets never leave the server**: no page, ability or REST answer contains a client secret or Apple's private key (fields marked `secret` in a provider's `fields()`). The settings screen never fills a secret field; an empty field keeps the stored one.
-2. **Only verified email addresses** are accepted (each provider decides in its class how it knows; Microsoft work accounts need `xms_edov`), and an account is linked by the provider's account ID in `nhrrob_social_login_<provider>_sub` (Google's key is unchanged). A provider account signs in only as the user linked to it, linked on the profile screen; an existing user with the same address is refused (`not_linked`). Only a sign-in link by email finds a user by address.
+2. **Only verified email addresses** are accepted (each provider decides in its class how it knows; Microsoft work accounts need `xms_edov`), and an account is linked by the provider's account ID in `nhrrob_social_login_<provider>_sub` (Google's key is unchanged). A provider account signs in only as the user linked to it, linked on the profile screen or under WooCommerce's Account details; an existing user with the same address is refused (`not_linked`). Only a sign-in link by email finds a user by address.
 3. **A sign-in is accepted once, in the browser that started it**: state in an HttpOnly, SameSite=Lax cookie and a transient named after its hash, plus PKCE (S256) and an ID-token nonce wherever the provider takes them. Checked in `Login::finish()` and each provider's `check_claims()`. Apple answers with a cross-site POST, which drops the Lax cookie, so `Login::posted_back()` turns it into a 303 GET. One Tap's token comes through the browser, so its RS256 signature is checked against Google's keys, and its nonce against a cookie. A sign-in link works once, after a button press, in the browser that opened it.
 4. **New accounts only through the plugin's own setting**, as Subscribers unless the owner picks another role that can do no more than `read` (`Accounts::safe_role()`). Never through "Anyone can register", which can stay off.
 5. **Logging in**: only `Login::log_in()`, through `wp_signon()` (`Login::verified_user()` hands it the user on `authenticate`), so security plugins' checks apply; never `wp_set_auth_cookie()` directly. It refuses users with two-factor switched on (`Login::allowed()`), since a login here can skip the code; the `allow_2fa_users` setting, off by default, lets them in with a provider or One Tap, never with a link by email.
@@ -38,11 +38,11 @@ includes/
   Callback.php      /nhrrob-social-login/callback/<provider>/ (a rewrite rule), where the other providers answer
   Accounts.php      user_for(): linked user, else by email, else a new account; domains, roles
   Buttons.php       the buttons on the login and comment forms; render() for everything else; layout(): stacked or icons
-  Profile.php       "Sign-in accounts" on the profile screen: link, unlink
+  Profile.php       "Sign-in accounts" on the profile screen and under WooCommerce's Account details: link, unlink
   Avatar.php        the provider's picture as the avatar, when switched on (off by default)
   Shortcode.php     [nhrrob_social_login] and the nhrrob-social-login/buttons block (server-rendered)
   OneTap.php        Google One Tap
-  WooCommerce.php   the buttons on My account and checkout; "Sign-in accounts" under Account details
+  WooCommerce.php   the buttons on My account and checkout
   Notify.php        the email about new accounts
   MagicLink.php     wp-login.php?action=nhrrob_social_login_email: sign-in links by email
   VerifiedMark.php  the mark after a comment author's name
