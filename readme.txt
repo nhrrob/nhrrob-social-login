@@ -4,7 +4,7 @@ Tags: social login, google login, login, comments, magic link
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.2
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,6 +96,9 @@ On GitHub: https://github.com/nhrrob/nhrrob-social-login. The settings screen an
 6. "Sign-in accounts" on the profile screen: link and unlink.
 
 == Changelog ==
+
+= 0.5.0 - 02/01/2027 =
+* Added: A setting under Extras lets users with two-factor sign in with a provider. It is off by default, because the two-factor code of NHR Secure is then skipped
 
 = 0.4.2 - 21/12/2026 =
 * Fixed: The Link and Unlink buttons under Sign-in accounts on the profile screen are the same width and line up
