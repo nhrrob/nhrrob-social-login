@@ -30,9 +30,9 @@ class WhatsNewTest extends TestCase {
 	}
 
 	public function test_every_linked_line_is_in_the_changelog() {
-		foreach ( WhatsNew::TARGETS as $version => $targets ) {
-			$this->assertCount( count( $targets ), WhatsNew::lines( '', $version ), "A line linked for $version is not in readme.txt" );
-		}
+		$linked = array_sum( array_map( 'count', WhatsNew::TARGETS ) );
+
+		$this->assertCount( $linked, WhatsNew::lines( '', '999' ), 'A linked line is not in readme.txt' );
 	}
 
 	public function test_every_target_is_in_the_app() {
@@ -43,41 +43,39 @@ class WhatsNewTest extends TestCase {
 
 		foreach ( WhatsNew::TARGETS as $targets ) {
 			foreach ( $targets as $target ) {
-				$id = str_replace( [ 'nhrrob-social-login-', 'provider-google' ], [ '', 'provider-' ], $target[1] );
+				$id = str_replace( 'nhrrob-social-login-', '', $target[1] );
 				$this->assertStringContainsString( "id={ P + '" . $id . "'", $app );
 			}
 		}
 	}
 
-	public function test_lines_since_the_version_seen_newest_first() {
+	public function test_lines_after_the_version_seen_up_to_the_current_one() {
 		$lines = WhatsNew::lines( '0.3.4', '0.4.0' );
 
-		$this->assertSame( [ 'extras', 'setup' ], array_column( $lines, 'screen' ) );
+		$this->assertSame( [ 'extras' ], array_column( $lines, 'screen' ) );
 		$this->assertStringStartsWith( 'Button layout, under Extras:', $lines[0]['text'] );
-		$this->assertCount( 1, WhatsNew::lines( '0.3.5', '0.4.0' ) );
-		$this->assertCount( 1, WhatsNew::lines( '0.3.4', '0.3.6' ) );
+		$this->assertSame( [], WhatsNew::lines( '0.3.4', '0.3.6' ) );
 		$this->assertSame( [], WhatsNew::lines( '0.4.0', '0.4.0' ) );
+	}
+
+	public function test_no_version_seen_keeps_a_skipped_versions_line() {
+		$this->assertCount( 1, WhatsNew::lines( '', '0.4.2' ) );
+		$this->assertSame( [], WhatsNew::lines( '', '0.3.6' ) );
 	}
 
 	public function test_the_card_starts_at_the_version_seen() {
 		$this->user_saw( '0.3.4' );
 		$this->expect_kept_as_seen( 0 );
 
-		$card = WhatsNew::card();
-
-		$this->assertSame( '0.3.4', $card['since'] );
-		$this->assertCount( 2, $card['lines'] );
+		$this->assertCount( 1, WhatsNew::card()['lines'] );
 	}
 
-	public function test_an_existing_site_without_a_version_seen_gets_the_current_one() {
+	public function test_an_existing_site_without_a_version_seen_gets_a_card() {
 		$this->user_saw( '' );
 		$this->expect_kept_as_seen( 0 );
 		WP_Mock::userFunction( 'get_option' )->with( Settings::OPTION )->andReturn( [] );
 
-		$card = WhatsNew::card();
-
-		$this->assertSame( '', $card['since'] );
-		$this->assertCount( 1, $card['lines'] );
+		$this->assertCount( 1, WhatsNew::card()['lines'] );
 	}
 
 	public function test_no_card_on_a_new_install() {

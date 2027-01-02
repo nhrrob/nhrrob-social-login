@@ -14,6 +14,12 @@ import Accounts from './screens/Accounts';
 import Extras from './screens/Extras';
 import Providers from './screens/Providers';
 
+// Move the keyboard and a screen reader to a heading.
+const focusHeading = ( heading, options ) => {
+	heading.tabIndex = -1;
+	heading.focus( options );
+};
+
 export default function App( { boot } ) {
 	const [ active, setActive ] = useState( 'setup' );
 	const [ data, setData ] = useState( null );
@@ -32,10 +38,8 @@ export default function App( { boot } ) {
 	useEffect( () => {
 		const card = target && document.getElementById( target );
 		if ( card ) {
-			const heading = card.querySelector( 'h2' );
 			card.scrollIntoView();
-			heading.tabIndex = -1;
-			heading.focus( { preventScroll: true } );
+			focusHeading( card.querySelector( 'h2' ), { preventScroll: true } );
 		}
 		setTarget( '' );
 	}, [ target ] );
@@ -108,7 +112,16 @@ export default function App( { boot } ) {
 							setActive( line.screen );
 							setTarget( line.target );
 						} }
-						onClose={ () => setNews( null ) }
+						onClose={ () => {
+							// The focused button goes away with the card.
+							const heading = document.querySelector(
+								'.nhrrob-social-login-screen__title'
+							);
+							if ( heading ) {
+								focusHeading( heading );
+							}
+							setNews( null );
+						} }
 					/>
 				) }
 				<Screen

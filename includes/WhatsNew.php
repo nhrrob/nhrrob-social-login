@@ -34,9 +34,6 @@ class WhatsNew {
 		'0.4.0' => [
 			'Button layout' => [ 'extras', 'nhrrob-social-login-button-layout' ],
 		],
-		'0.3.5' => [
-			"Google's card" => [ 'setup', 'nhrrob-social-login-provider-google' ],
-		],
 	];
 
 	/**
@@ -61,10 +58,7 @@ class WhatsNew {
 			return null;
 		}
 
-		return [
-			'since' => $seen,
-			'lines' => $lines,
-		];
+		return [ 'lines' => $lines ];
 	}
 
 	/**
@@ -79,7 +73,7 @@ class WhatsNew {
 	/**
 	 * The linked changelog lines after one version, up to another, newest first.
 	 *
-	 * @param string $seen    The version seen last, or '' for the current one's lines only.
+	 * @param string $seen    The version seen last, or '' for every linked line.
 	 * @param string $current The current version.
 	 * @return array Rows of text, screen and target.
 	 */
@@ -95,9 +89,7 @@ class WhatsNew {
 				continue;
 			}
 
-			$wanted = '' === $seen
-				? $version === $current
-				: version_compare( $version, $seen, '>' ) && version_compare( $version, $current, '<=' );
+			$wanted = version_compare( $version, $seen, '>' ) && version_compare( $version, $current, '<=' );
 
 			if ( ! $wanted || ! isset( self::TARGETS[ $version ] ) || 0 !== strpos( $row, '* ' ) ) {
 				continue;

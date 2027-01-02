@@ -523,13 +523,6 @@ html:has(.#{$p}-app[data-theme='dark']) #wpfooter {
 		}
 	}
 
-	&__since {
-		margin-left: 10px;
-		font-size: 12px;
-		font-weight: 400;
-		color: var(--sl-muted);
-	}
-
 	&__close.#{$p}-iconbtn {
 		margin: -4px -8px -4px 0;
 		border-color: transparent;

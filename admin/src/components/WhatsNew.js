@@ -28,24 +28,11 @@ export default function WhatsNew( { version, card, onShow, onClose } ) {
 	return (
 		<Panel
 			flush
-			title={
-				<>
-					{ sprintf(
-						/* translators: %s: version number. */
-						__( 'New in %s', 'nhrrob-social-login' ),
-						version
-					) }{ ' ' }
-					{ card.since && (
-						<span className={ P + 'news__since' }>
-							{ sprintf(
-								/* translators: %s: version number. */
-								__( 'Since %s', 'nhrrob-social-login' ),
-								card.since
-							) }
-						</span>
-					) }
-				</>
-			}
+			title={ sprintf(
+				/* translators: %s: version number. */
+				__( 'New in %s', 'nhrrob-social-login' ),
+				version
+			) }
 			actions={
 				<button
 					type="button"
@@ -60,7 +47,7 @@ export default function WhatsNew( { version, card, onShow, onClose } ) {
 		>
 			<ul className={ P + 'news' }>
 				{ card.lines.map( ( line, i ) => (
-					<li key={ line.target }>
+					<li key={ line.text }>
 						<span id={ P + 'news-' + i }>{ line.text }</span>
 						<Button
 							small
